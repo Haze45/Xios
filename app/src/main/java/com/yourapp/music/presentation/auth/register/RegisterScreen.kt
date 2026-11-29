@@ -311,6 +311,15 @@ fun RegisterScreen(
         OutlinedTextField(
             value = state.confirmPassword,
             onValueChange = viewModel::onConfirmPasswordChange,
+            isError = state.confirmPassword.isNotEmpty() &&
+                    state.confirmPassword != state.password,
+            supportingText = {
+                if (state.confirmPassword.isNotEmpty() &&
+                    state.confirmPassword != state.password
+                ) {
+                    Text(stringResource(R.string.validation_password_mismatch))
+                }
+            },
             label = {
                 Text(stringResource(R.string.confirm_password))
             },
