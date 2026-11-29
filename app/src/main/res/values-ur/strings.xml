@@ -171,4 +171,7 @@
     <string name="auth_link_failed">آپ کا Google اکاؤنٹ لنک کرنے سے قاصر ہے۔ براہ کرم دوبارہ کوشش کریں۔</string>
     <string name="auth_email_already_verified">آپ کا ای میل پہلے ہی تصدیق شدہ ہے۔ آپ لاگ ان کر سکتے ہیں۔</string>
     <string name="auth_credentials_required">تصدیقی ای میل دوبارہ بھیجنے کے لیے اپنا ای میل اور پاس ورڈ درج کریں۔</string>
+    <string name="forgot_password">پاس ورڈ بھول گئے؟</string>
+    <string name="password_reset_email_sent">اگر اس ای میل کے لیے کوئی اکاؤنٹ موجود ہے، تو پاس ورڈ ری سیٹ لنک بھیج دیا گیا ہے۔ براہ کرم اپنا ان باکس چیک کریں۔</string>
+    <string name="auth_password_reset_failed">پاس ورڈ ری سیٹ ای میل نہیں بھیجی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
 </resources>

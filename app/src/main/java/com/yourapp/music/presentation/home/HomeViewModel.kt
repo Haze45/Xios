@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.yourapp.music.core.util.Resource
 import com.yourapp.music.domain.model.Song
 import com.yourapp.music.domain.repository.ListeningHistoryRepository
+import com.yourapp.music.domain.repository.ProfileRepository
 import com.yourapp.music.domain.usecase.album.GetAlbumsUseCase
 import com.yourapp.music.domain.usecase.auth.GetCurrentUserUseCase
 import com.yourapp.music.domain.usecase.song.GetAllSongsUseCase
@@ -32,7 +33,8 @@ class HomeViewModel @Inject constructor(
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
     private val getPersonalizedRecommendationsUseCase:
     GetPersonalizedRecommendationsUseCase,
-    private val listeningHistoryRepository: ListeningHistoryRepository
+    private val listeningHistoryRepository: ListeningHistoryRepository,
+    private val profileRepository: ProfileRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -41,6 +43,7 @@ class HomeViewModel @Inject constructor(
 
     private var recommendationJob: Job? = null
     private var listeningHistoryJob: Job? = null
+    private var profileJob: Job? = null
 
     init {
         observeCurrentUser()
@@ -59,73 +62,121 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Observes authentication state and loads the Xios-owned
+     * profile from Supabase instead of Firebase/Google profile data.
+     */
     private fun observeCurrentUser() {
         viewModelScope.launch {
             getCurrentUserUseCase.observe()
                 .collect { user ->
-                    _uiState.update {
-                        it.copy(
-                            userName = user?.displayName
-                                ?: user?.email?.substringBefore(
-                                    "@"
-                                ).orEmpty(),
-                            photoUrl = user?.photoUrl,
-                            recentlyPlayedSongs = if (user == null) {
-                                emptyList()
-                            } else {
-                                it.recentlyPlayedSongs
-                            },
-                            recommendedSongs = if (user == null) {
-                                emptyList()
-                            } else {
-                                it.recommendedSongs
-                            }
-                        )
-                    }
 
+                    profileJob?.cancel()
                     listeningHistoryJob?.cancel()
+                    recommendationJob?.cancel()
 
                     if (user == null) {
                         _uiState.update {
                             it.copy(
+                                userName = "",
+                                photoUrl = null,
                                 recentlyPlayedSongs = emptyList(),
                                 recommendedSongs = emptyList(),
-                                recommendationMessage = null
+                                recommendationMessage = null,
+                                isRecommendationsLoading = false
                             )
                         }
-                    } else {
-                        listeningHistoryJob =
-                            viewModelScope.launch {
-                                combine(
-                                    listeningHistoryRepository.observeHistory(
-                                        userId = user.uid,
-                                        limit = 30
-                                    ),
-                                    getAllSongsUseCase()
-                                ) { history, cachedSongs ->
-                                    val songsById =
-                                        cachedSongs.associateBy {
-                                            it.id
-                                        }
+                        return@collect
+                    }
 
-                                    history
-                                        .mapNotNull { entry ->
-                                            songsById[entry.songId]
-                                        }
-                                        .distinctBy { it.id }
-                                        .take(10)
-                                }.collect { recentlyPlayed ->
-                                    _uiState.update {
-                                        it.copy(
-                                            recentlyPlayedSongs = recentlyPlayed
-                                        )
-                                    }
+                    // Temporary fallback while Supabase profile loads.
+                    _uiState.update {
+                        it.copy(
+                            userName = "",
+                            photoUrl = null,
+                            recentlyPlayedSongs = emptyList(),
+                            recommendedSongs = emptyList()
+                        )
+                    }
+
+                    // Load the Xios username and profile picture.
+                    profileJob = viewModelScope.launch {
+                        when (
+                            val result =
+                                profileRepository.getProfileDetails(
+                                    user.uid
+                                )
+                        ) {
+                            is Resource.Success -> {
+                                val profile = result.data
+
+                                val fallbackName =
+                                    user.email
+                                        .substringBefore("@")
+                                        .takeIf { it.isNotBlank() }
+                                        ?: "Xios User"
+
+                                _uiState.update {
+                                    it.copy(
+                                        userName = profile.username
+                                            .takeIf { name ->
+                                                name.isNotBlank()
+                                            }
+                                            ?: fallbackName,
+                                        photoUrl = profile.photoUrl
+                                    )
+                                }
+
+                                // Persist the fallback username for
+                                // older profiles that have no Xios name.
+                                if (profile.username.isBlank()) {
+                                    profileRepository.updateProfileDetails(
+                                        userId = user.uid,
+                                        username = fallbackName,
+                                        photoUrl = profile.photoUrl
+                                    )
                                 }
                             }
 
-                        // Cache-aware recommendation load for this user.
-                        loadRecommendations(forceRefresh = false)
+                            is Resource.Error -> {
+                                // Keep the email-prefix fallback.
+                                _uiState.update {
+                                    it.copy(photoUrl = null)
+                                }
+                            }
+
+                            is Resource.Loading -> Unit
+                        }
                     }
+
+                    listeningHistoryJob =
+                        viewModelScope.launch {
+                            combine(
+                                listeningHistoryRepository.observeHistory(
+                                    userId = user.uid,
+                                    limit = 30
+                                ),
+                                getAllSongsUseCase()
+                            ) { history, cachedSongs ->
+                                val songsById =
+                                    cachedSongs.associateBy { it.id }
+
+                                history
+                                    .mapNotNull { entry ->
+                                        songsById[entry.songId]
+                                    }
+                                    .distinctBy { it.id }
+                                    .take(10)
+                            }.collect { recentlyPlayed ->
+                                _uiState.update {
+                                    it.copy(
+                                        recentlyPlayedSongs = recentlyPlayed
+                                    )
+                                }
+                            }
+                        }
+
+                    loadRecommendations(forceRefresh = false)
                 }
         }
     }
@@ -163,7 +214,6 @@ class HomeViewModel @Inject constructor(
                 it.copy(isLoading = false)
             }
 
-            // Room has had a chance to receive the refreshed songs.
             loadRecommendations(forceRefresh = false)
         }
     }

@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Ihr Google-Konto konnte nicht verknüpft werden. Bitte versuchen Sie es erneut.</string>
     <string name="auth_email_already_verified">Ihre E-Mail-Adresse ist bereits verifiziert. Sie können sich anmelden.</string>
     <string name="auth_credentials_required">Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein, um die Bestätigungs-E-Mail erneut zu senden.</string>
+    <string name="forgot_password">Passwort vergessen?</string>
+    <string name="password_reset_email_sent">Wenn für diese E-Mail ein Konto existiert, wurde ein Link zum Zurücksetzen des Passworts gesendet. Bitte überprüfen Sie Ihren Posteingang.</string>
+    <string name="auth_password_reset_failed">Die E-Mail zum Zurücksetzen des Passworts konnte nicht gesendet werden. Bitte versuchen Sie es erneut.</string>
 </resources>

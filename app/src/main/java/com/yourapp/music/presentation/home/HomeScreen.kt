@@ -105,13 +105,15 @@ fun HomeScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        Text(
-            stringResource(
-                R.string.home_greeting,
-                state.userName
-            ),
-            style = MaterialTheme.typography.headlineMedium
-        )
+        if (state.userName.isNotBlank()) {
+            Text(
+                stringResource(
+                    R.string.home_greeting,
+                    state.userName
+                ),
+                style = MaterialTheme.typography.headlineMedium
+            )
+        }
 
         Spacer(Modifier.height(16.dp))
 

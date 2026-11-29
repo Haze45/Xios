@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Google 계정을 연결할 수 없습니다. 다시 시도해 주세요.</string>
     <string name="auth_email_already_verified">이메일이 이미 확인되었습니다. 로그인할 수 있습니다.</string>
     <string name="auth_credentials_required">확인 이메일을 다시 보내려면 이메일과 비밀번호를 입력하세요.</string>
+    <string name="forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="password_reset_email_sent">이 이메일로 등록된 계정이 있으면 비밀번호 재설정 링크가 전송되었습니다. 받은편지함을 확인해 주세요.</string>
+    <string name="auth_password_reset_failed">비밀번호 재설정 이메일을 보낼 수 없습니다. 다시 시도해 주세요.</string>
 </resources>

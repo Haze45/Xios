@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Tidak dapat menautkan akun Google Anda. Silakan coba lagi.</string>
     <string name="auth_email_already_verified">Email Anda sudah diverifikasi. Anda dapat masuk.</string>
     <string name="auth_credentials_required">Masukkan email dan kata sandi Anda untuk mengirim ulang email verifikasi.</string>
+    <string name="forgot_password">Lupa kata sandi?</string>
+    <string name="password_reset_email_sent">Jika akun untuk email ini ada, tautan pengaturan ulang kata sandi telah dikirim. Silakan periksa kotak masuk Anda.</string>
+    <string name="auth_password_reset_failed">Tidak dapat mengirim email pengaturan ulang kata sandi. Silakan coba lagi.</string>
 </resources>

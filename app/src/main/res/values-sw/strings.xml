@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Imeshindwa kuunganisha akaunti yako ya Google. Tafadhali jaribu tena.</string>
     <string name="auth_email_already_verified">Barua pepe yako tayari imethibitishwa. Unaweza kuingia.</string>
     <string name="auth_credentials_required">Ingiza barua pepe na nenosiri lako ili kutuma tena barua pepe ya uthibitishaji.</string>
+    <string name="forgot_password">Umesahau nenosiri?</string>
+    <string name="password_reset_email_sent">Ikiwa akaunti ipo kwa barua pepe hii, kiungo cha kuweka upya nenosiri kimetumwa. Tafadhali angalia kikasha chako.</string>
+    <string name="auth_password_reset_failed">Imeshindwa kutuma barua pepe ya kuweka upya nenosiri. Tafadhali jaribu tena.</string>
 </resources>

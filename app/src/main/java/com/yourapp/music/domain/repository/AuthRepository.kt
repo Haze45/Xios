@@ -45,4 +45,8 @@ interface AuthRepository {
     ): Resource<Boolean>
 
     suspend fun isCurrentEmailVerified(): Boolean
+
+    suspend fun sendPasswordResetEmail(
+        email: String
+    ): Resource<Boolean>
 }

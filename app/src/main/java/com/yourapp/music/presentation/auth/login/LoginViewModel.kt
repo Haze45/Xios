@@ -1,5 +1,6 @@
 package com.yourapp.music.presentation.auth.login
 
+import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.yourapp.music.core.sync.FavoriteSyncManager
@@ -31,7 +32,8 @@ class LoginViewModel @Inject constructor(
                 email = value,
                 errorMessage = null,
                 canResendVerificationEmail = false,
-                verificationEmailSent = false
+                verificationEmailSent = false,
+                passwordResetSent = false
             )
         }
     }
@@ -300,6 +302,61 @@ class LoginViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
+                            errorMessage = result.message
+                        )
+                    }
+                }
+
+                is Resource.Loading -> Unit
+            }
+        }
+    }
+
+    fun sendPasswordResetEmail() {
+        val email = _uiState.value.email.trim()
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(email)
+                .matches()
+        ) {
+            _uiState.update {
+                it.copy(
+                    errorMessage = "auth_invalid_email",
+                    passwordResetSent = false
+                )
+            }
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null,
+                    passwordResetSent = false
+                )
+            }
+
+            when (
+                val result =
+                    authRepository.sendPasswordResetEmail(
+                        email
+                    )
+            ) {
+                is Resource.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            passwordResetSent = true,
+                            errorMessage = null
+                        )
+                    }
+                }
+
+                is Resource.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            passwordResetSent = false,
                             errorMessage = result.message
                         )
                     }

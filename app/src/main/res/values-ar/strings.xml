@@ -171,4 +171,7 @@
     <string name="auth_link_failed">تعذر ربط حساب Google الخاص بك. يرجى المحاولة مرة أخرى.</string>
     <string name="auth_email_already_verified">تم التحقق من بريدك الإلكتروني بالفعل. يمكنك تسجيل الدخول.</string>
     <string name="auth_credentials_required">أدخل بريدك الإلكتروني وكلمة المرور لإعادة إرسال بريد التحقق.</string>
+    <string name="forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="password_reset_email_sent">إذا كان هناك حساب مسجل بهذا البريد الإلكتروني، فقد تم إرسال رابط إعادة تعيين كلمة المرور. يرجى التحقق من صندوق الوارد الخاص بك.</string>
+    <string name="auth_password_reset_failed">تعذر إرسال بريد إعادة تعيين كلمة المرور. يرجى المحاولة مرة أخرى.</string>
 </resources>

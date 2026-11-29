@@ -171,4 +171,7 @@
     <string name="auth_link_failed">无法关联您的 Google 帐号。请重试。</string>
     <string name="auth_email_already_verified">您的邮箱已验证。您可以登录了。</string>
     <string name="auth_credentials_required">输入您的邮箱和密码以重新发送验证邮件。</string>
+    <string name="forgot_password">忘记密码？</string>
+    <string name="password_reset_email_sent">如果该电子邮件存在对应帐户，已发送密码重置链接。请检查您的收件箱。</string>
+    <string name="auth_password_reset_failed">无法发送密码重置电子邮件。请重试。</string>
 </resources>

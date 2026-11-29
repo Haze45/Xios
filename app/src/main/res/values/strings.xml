@@ -191,4 +191,7 @@
     <string name="auth_link_failed">Unable to link your Google account. Please try again.</string>
     <string name="auth_email_already_verified">Your email is already verified. You can log in.</string>
     <string name="auth_credentials_required">Enter your email and password to resend the verification email.</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="password_reset_email_sent">If an account exists for this email, a password reset link has been sent. Please check your inbox.</string>
+    <string name="auth_password_reset_failed">Could not send the password reset email. Please try again.</string>
 </resources>

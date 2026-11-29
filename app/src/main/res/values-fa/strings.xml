@@ -171,4 +171,7 @@
     <string name="auth_link_failed">پیوند دادن حساب Google شما امکان‌پذیر نیست. لطفاً دوباره تلاش کنید.</string>
     <string name="auth_email_already_verified">ایمیل شما قبلاً تأیید شده است. می‌توانید وارد شوید.</string>
     <string name="auth_credentials_required">ایمیل و رمز عبور خود را برای ارسال مجدد ایمیل تأیید وارد کنید.</string>
+    <string name="forgot_password">رمز عبور را فراموش کرده‌اید؟</string>
+    <string name="password_reset_email_sent">در صورتی که حسابی با این ایمیل وجود داشته باشد، لینک بازنشانی رمز عبور ارسال شده است. لطفاً صندوق ورودی خود را بررسی کنید.</string>
+    <string name="auth_password_reset_failed">ارسال ایمیل بازنشانی رمز عبور انجام نشد. لطفاً دوباره تلاش کنید.</string>
 </resources>

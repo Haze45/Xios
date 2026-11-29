@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Không thể liên kết tài khoản Google của bạn. Vui lòng thử lại.</string>
     <string name="auth_email_already_verified">Email của bạn đã được xác minh. Bạn có thể đăng nhập.</string>
     <string name="auth_credentials_required">Nhập email và mật khẩu của bạn để gửi lại email xác minh.</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="password_reset_email_sent">Nếu có tài khoản cho email này, một liên kết đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư đến của bạn.</string>
+    <string name="auth_password_reset_failed">Không thể gửi email đặt lại mật khẩu. Vui lòng thử lại.</string>
 </resources>

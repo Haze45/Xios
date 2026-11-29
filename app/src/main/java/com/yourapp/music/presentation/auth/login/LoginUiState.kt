@@ -15,5 +15,6 @@ data class LoginUiState(
     val showGoogleLinkDialog: Boolean = false,
     val pendingGoogleIdToken: String? = null,
     val pendingGoogleEmail: String? = null,
-    val googleLinkPassword: String = ""
+    val googleLinkPassword: String = "",
+    val passwordResetSent: Boolean = false,
 )

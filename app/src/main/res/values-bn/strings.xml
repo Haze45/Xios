@@ -190,4 +190,7 @@
     <string name="auth_link_failed">আপনার Google অ্যাকাউন্ট লিঙ্ক করতে অক্ষম। আবার চেষ্টা করুন।</string>
     <string name="auth_email_already_verified">আপনার ইমেইল ইতিমধ্যে যাচাই করা হয়েছে। আপনি লগ ইন করতে পারেন।</string>
     <string name="auth_credentials_required">যাচাইকরণ ইমেইল আবার পাঠাতে আপনার ইমেইল এবং পাসওয়ার্ড লিখুন।</string>
+    <string name="forgot_password">পাসওয়ার্ড ভুলে গেছেন?</string>
+    <string name="password_reset_email_sent">যদি এই ইমেলের জন্য কোনও অ্যাকাউন্ট থেকে থাকে, তবে একটি পাসওয়ার্ড রিসেট লিঙ্ক পাঠানো হয়েছে। অনুগ্রহ করে আপনার ইনবক্স চেক করুন।</string>
+    <string name="auth_password_reset_failed">পাসওয়ার্ড রিসেট ইমেল পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন。</string>
 </resources>

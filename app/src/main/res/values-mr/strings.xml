@@ -189,4 +189,7 @@
     <string name="auth_link_failed">तुमचे Google खाते लिंक करण्यात अक्षम. कृपया पुन्हा प्रयत्न करा.</string>
     <string name="auth_email_already_verified">तुमचा ईमेल आधीच सत्यापित आहे. तुम्ही लॉग इन करू शकता.</string>
     <string name="auth_credentials_required">सत्यापन ईमेल पुन्हा पाठवण्यासाठी तुमचा ईमेल आणि पासवर्ड एंटर करा.</string>
+    <string name="forgot_password">पासवर्ड विसरलात?</string>
+    <string name="password_reset_email_sent">या ईमेलसाठी खाते अस्तित्वात असल्यास, पासवर्ड रिसेट लिंक पाठविली गेली आहे. कृपया आपला इनबॉक्स तपासा.</string>
+    <string name="auth_password_reset_failed">पासवर्ड रिसेट ईमेल पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.</string>
 </resources>

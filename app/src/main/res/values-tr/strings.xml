@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Google hesabınız bağlanamadı. Lütfen tekrar deneyin.</string>
     <string name="auth_email_already_verified">E-postanız zaten doğrulandı. Giriş yapabilirsiniz.</string>
     <string name="auth_credentials_required">Doğrulama e-postasını yeniden göndermek için e-postanızı ve şifrenizi girin.</string>
+    <string name="forgot_password">Şifrenizi mi unuttunuz?</string>
+    <string name="password_reset_email_sent">Bu e-posta için bir hesap varsa, bir şifre sıfırlama bağlantısı gönderilmiştir. Lütfen gelen kutunuzu kontrol edin.</string>
+    <string name="auth_password_reset_failed">Şifre sıfırlama e-postası gönderilemedi. Lütfen tekrar deneyin.</string>
 </resources>

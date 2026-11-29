@@ -13,39 +13,75 @@ import javax.inject.Singleton
 class ProfileApi @Inject constructor(
     private val supabase: SupabaseClient
 ) {
-    suspend fun getProfileStats(userId: String): ProfileDto? =
-        supabase.from(Constants.PROFILES_TABLE).select(Columns.ALL) {
-            filter { eq("user_id", userId) }
-        }.decodeSingleOrNull()
+    suspend fun getProfile(userId: String): ProfileDto? =
+        supabase.from(Constants.PROFILES_TABLE)
+            .select(Columns.ALL) {
+                filter {
+                    eq("user_id", userId)
+                }
+            }
+            .decodeSingleOrNull()
 
-    /**
-     * Creates the profiles row on first use, or updates it thereafter.
-     * followersCount is intentionally left as whatever it already was
-     * (this app has no user-follows-user feature yet, so nothing here
-     * ever legitimately computes a new value for it — we just don't want
-     * to clobber it back to 0 on every sync of the fields we DO track).
-     */
-    suspend fun upsertProfile(userId: String, followingCount: Int, playlistCount: Int) {
-        val existingFollowers = getProfileStats(userId)?.followers_count ?: 0
+    suspend fun getProfileStats(userId: String): ProfileDto? =
+        getProfile(userId)
+
+    suspend fun upsertProfile(
+        userId: String,
+        followingCount: Int,
+        playlistCount: Int
+    ) {
+        val existing = getProfile(userId)
+
         supabase.from(Constants.PROFILES_TABLE).upsert(
             ProfileDto(
                 user_id = userId,
                 following_count = followingCount,
-                followers_count = existingFollowers,
-                playlist_count = playlistCount
+                followers_count = existing?.followers_count
+                    ?: 0,
+                playlist_count = playlistCount,
+                username = existing?.username,
+                photo_url = existing?.photo_url
             )
         )
     }
 
-    /**
-     * Uploads a profile photo to Storage and returns its public URL.
-     * Keyed by userId so re-uploading always overwrites the same object
-     * (upsert = true) instead of piling up orphaned old photos.
-     */
-    suspend fun uploadProfilePhoto(userId: String, bytes: ByteArray): String {
-        val bucket = supabase.storage.from(Constants.PROFILE_PHOTOS_BUCKET)
+    suspend fun updateProfileDetails(
+        userId: String,
+        username: String,
+        photoUrl: String?
+    ) {
+        val existing = getProfile(userId)
+
+        supabase.from(Constants.PROFILES_TABLE).upsert(
+            ProfileDto(
+                user_id = userId,
+                following_count = existing?.following_count
+                    ?: 0,
+                followers_count = existing?.followers_count
+                    ?: 0,
+                playlist_count = existing?.playlist_count
+                    ?: 0,
+                username = username.trim(),
+                photo_url = photoUrl
+            )
+        )
+    }
+
+    suspend fun uploadProfilePhoto(
+        userId: String,
+        bytes: ByteArray
+    ): String {
+        val bucket = supabase.storage
+            .from(Constants.PROFILE_PHOTOS_BUCKET)
+
         val path = "$userId.jpg"
-        bucket.upload(path, bytes, upsert = true)
+
+        bucket.upload(
+            path,
+            bytes,
+            upsert = true
+        )
+
         return bucket.publicUrl(path)
     }
 }

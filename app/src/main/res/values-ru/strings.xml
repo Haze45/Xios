@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Не удалось связать ваш аккаунт Google. Пожалуйста, попробуйте еще раз.</string>
     <string name="auth_email_already_verified">Ваш адрес электронной почты уже подтвержден. Вы можете войти.</string>
     <string name="auth_credentials_required">Введите свой адрес электронной почты и пароль, чтобы повторно отправить письмо с подтверждением.</string>
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="password_reset_email_sent">Если для этого адреса электронной почты существует учетная запись, ссылка для сброса пароля была отправлена. Пожалуйста, проверьте свой почтовый ящик.</string>
+    <string name="auth_password_reset_failed">Не удалось отправить письмо для сброса пароля. Пожалуйста, попробуйте еще раз.</string>
 </resources>

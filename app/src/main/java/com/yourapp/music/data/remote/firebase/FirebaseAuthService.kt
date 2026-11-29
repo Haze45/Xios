@@ -53,6 +53,21 @@ class FirebaseAuthService @Inject constructor(
 
         return refreshedUser
     }
+    /**
+     * Sends a password reset email using Firebase.
+     */
+    suspend fun sendPasswordResetEmail(email: String) {
+        val normalizedEmail = email.trim()
+
+        require(normalizedEmail.isNotBlank()) {
+            "Email address is required"
+        }
+
+        firebaseAuth
+            .sendPasswordResetEmail(normalizedEmail)
+            .await()
+    }
+
 
     suspend fun signUp(
         email: String,

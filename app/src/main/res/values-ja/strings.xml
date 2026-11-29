@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Google アカウントをリンクできませんでした。もう一度お試しください。</string>
     <string name="auth_email_already_verified">メールアドレスはすでに確認済みです。ログインできます。</string>
     <string name="auth_credentials_required">確認メールを再送信するには、メールアドレスとパスワードを入力してください。</string>
+    <string name="forgot_password">パスワードをお忘れですか？</string>
+    <string name="password_reset_email_sent">このメールアドレスのアカウントが存在する場合、パスワード再設定リンクが送信されました。受信トレイをご確認ください。</string>
+    <string name="auth_password_reset_failed">パスワード再設定メールを送信できませんでした。もう一度お試しください。</string>
 </resources>

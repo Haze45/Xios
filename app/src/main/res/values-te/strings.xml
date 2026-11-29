@@ -171,4 +171,7 @@
     <string name="auth_link_failed">మీ Google ఖాతాను లింక్ చేయడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="auth_email_already_verified">మీ ఇమెయిల్ ఇప్పటికే ధృవీకరించబడింది. మీరు లాగిన్ చేయవచ్చు.</string>
     <string name="auth_credentials_required">ధృవీకరణ ఇమెయిల్‌ను మళ్లీ పంపడానికి మీ ఇమెయిల్ మరియు పాస్‌వర్డ్‌ను నమోదు చేయండి.</string>
+    <string name="forgot_password">పాస్‌వర్డ్ మర్చిపోయారా?</string>
+    <string name="password_reset_email_sent">ఈ ఇమెయిల్‌కి ఖాతా ఉన్నట్లయితే, పాస్‌వర్డ్ రీసెట్ లింక్ పంపబడింది. దయచేసి మీ ఇన్‌బాక్స్‌ని తనిఖీ చేయండి.</string>
+    <string name="auth_password_reset_failed">పాస్‌వర్డ్ రీసెట్ ఇమెయిల్ పంపడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
 </resources>

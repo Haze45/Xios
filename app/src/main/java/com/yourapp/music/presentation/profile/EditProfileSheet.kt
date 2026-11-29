@@ -56,7 +56,9 @@ fun EditProfileSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var name by remember { mutableStateOf(state.displayName) }
+    var name by remember(state.displayName) {
+        mutableStateOf(state.displayName)
+    }
     var pickedPhotoUri by remember {
         mutableStateOf<Uri?>(
             null

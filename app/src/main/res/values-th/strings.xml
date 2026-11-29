@@ -171,4 +171,7 @@
     <string name="auth_link_failed">ไม่สามารถเชื่อมโยงบัญชี Google ของคุณได้ โปรดลองอีกครั้ง</string>
     <string name="auth_email_already_verified">อีเมลของคุณได้รับการยืนยันแล้ว คุณสามารถเข้าสู่ระบบได้</string>
     <string name="auth_credentials_required">ป้อนอีเมลและรหัสผ่านของคุณเพื่อส่งอีเมลยืนยันอีกครั้ง</string>
+    <string name="forgot_password">ลืมรหัสผ่านหรือไม่?</string>
+    <string name="password_reset_email_sent">หากมีบัญชีสำหรับอีเมลนี้ ลิงก์รีเซ็ตรหัสผ่านจะถูกส่งไป โปรดตรวจสอบกล่องจดหมายของคุณ</string>
+    <string name="auth_password_reset_failed">ไม่สามารถส่งอีเมลรีเซ็ตรหัสผ่านได้ โปรดลองอีกครั้ง</string>
 </resources>

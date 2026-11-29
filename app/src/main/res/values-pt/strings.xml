@@ -171,4 +171,7 @@
     <string name="auth_link_failed">Não foi possível vincular sua conta do Google. Tente novamente.</string>
     <string name="auth_email_already_verified">Seu e-mail já está verificado. Você pode entrar.</string>
     <string name="auth_credentials_required">Insira seu e-mail e senha para reenviar o e-mail de verificação.</string>
+    <string name="forgot_password">Esqueceu a senha?</string>
+    <string name="password_reset_email_sent">Se existir uma conta para este e-mail, um link de redefinição de senha foi enviado. Verifique sua caixa de entrada.</string>
+    <string name="auth_password_reset_failed">Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.</string>
 </resources>

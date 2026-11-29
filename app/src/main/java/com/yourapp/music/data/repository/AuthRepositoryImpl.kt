@@ -155,6 +155,18 @@ class AuthRepositoryImpl @Inject constructor(
         Resource.Error(errorMessage, e)
     }
 
+    override suspend fun sendPasswordResetEmail(
+        email: String
+    ): Resource<Boolean> = try {
+        firebaseAuthService.sendPasswordResetEmail(email)
+        Resource.Success(true)
+    } catch (e: Exception) {
+        Resource.Error(
+            authErrorKey(e, AuthOperation.PASSWORD_RESET),
+            e
+        )
+    }
+
     override suspend fun isCurrentEmailVerified(): Boolean =
         firebaseAuthService.isCurrentEmailVerified()
 
@@ -162,7 +174,8 @@ class AuthRepositoryImpl @Inject constructor(
         LOGIN,
         REGISTER,
         GOOGLE,
-        LINK
+        LINK,
+        PASSWORD_RESET
     }
 
     private fun authErrorKey(
@@ -222,6 +235,9 @@ class AuthRepositoryImpl @Inject constructor(
 
                 AuthOperation.LINK ->
                     "auth_link_failed"
+
+                AuthOperation.PASSWORD_RESET ->
+                    "auth_password_reset_failed"
             }
         }
     }

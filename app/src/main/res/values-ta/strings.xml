@@ -171,4 +171,7 @@
     <string name="auth_link_failed">உங்கள் Google கணக்கை இணைக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="auth_email_already_verified">உங்கள் மின்னஞ்சல் ஏற்கனவே சரிபார்க்கப்பட்டது. நீங்கள் உள்நுழையலாம்.</string>
     <string name="auth_credentials_required">சரிபார்ப்பு மின்னஞ்சலை மீண்டும் அனுப்ப உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.</string>
+    <string name="forgot_password">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</string>
+    <string name="password_reset_email_sent">இந்த மின்னஞ்சலுக்கான கணக்கு இருந்தால், கடவுச்சொல் மீட்டமைப்பு இணைப்பு அனுப்பப்பட்டுள்ளது. உங்கள் இன்பாக்ஸைச் சரிபார்க்கவும்.</string>
+    <string name="auth_password_reset_failed">கடவுச்சொல் மீட்டமைப்பு மின்னஞ்சலை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
 </resources>
