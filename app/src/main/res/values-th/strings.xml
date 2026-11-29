@@ -174,4 +174,7 @@
     <string name="forgot_password">ลืมรหัสผ่านหรือไม่?</string>
     <string name="password_reset_email_sent">หากมีบัญชีสำหรับอีเมลนี้ ลิงก์รีเซ็ตรหัสผ่านจะถูกส่งไป โปรดตรวจสอบกล่องจดหมายของคุณ</string>
     <string name="auth_password_reset_failed">ไม่สามารถส่งอีเมลรีเซ็ตรหัสผ่านได้ โปรดลองอีกครั้ง</string>
+    <string name="validation_invalid_email">ป้อนที่อยู่อีเมลที่ถูกต้อง</string>
+    <string name="validation_password_min_length">รหัสผ่านต้องมีอย่างน้อย 6 อักขระ</string>
+    <string name="validation_password_mismatch">รหัสผ่านไม่ตรงกัน</string>
 </resources>

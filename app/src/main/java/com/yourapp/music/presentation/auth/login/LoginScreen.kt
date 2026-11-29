@@ -25,6 +25,7 @@ import com.yourapp.music.presentation.components.AppMessageText
 import com.yourapp.music.core.theme.BackgroundBlack
 import com.yourapp.music.core.theme.TextSecondary
 import com.yourapp.music.presentation.auth.GoogleSignInButton
+import android.util.Patterns
 
 @Composable
 fun LoginScreen(
@@ -179,10 +180,20 @@ fun LoginScreen(
 
         Spacer(Modifier.height(28.dp))
 
+        val emailInvalid = state.email.isNotBlank() &&
+                !Patterns.EMAIL_ADDRESS.matcher(state.email.trim())
+                    .matches()
+
         OutlinedTextField(
             value = state.email,
             onValueChange = viewModel::onEmailChange,
             label = { Text(stringResource(R.string.email)) },
+            isError = emailInvalid,
+            supportingText = {
+                if (emailInvalid) {
+                    Text(stringResource(R.string.validation_invalid_email))
+                }
+            },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
             ),
@@ -193,9 +204,11 @@ fun LoginScreen(
 
         Spacer(Modifier.height(14.dp))
 
+        val passwordEmpty = state.password.isEmpty()
         OutlinedTextField(
             value = state.password,
             onValueChange = viewModel::onPasswordChange,
+            isError = passwordEmpty && state.password.isNotEmpty(),
             label = { Text(stringResource(R.string.password)) },
             visualTransformation = if (passwordVisible) {
                 VisualTransformation.None

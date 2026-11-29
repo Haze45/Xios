@@ -174,4 +174,7 @@
     <string name="forgot_password">Password dimenticata?</string>
     <string name="password_reset_email_sent">Se esiste un account per questa email, è stato inviato un link per reimpostare la password. Controlla la tua casella di posta.</string>
     <string name="auth_password_reset_failed">Impossibile inviare l\'email di reimpostazione della password. Riprova.</string>
+    <string name="validation_invalid_email">Inserisci un indirizzo email valido.</string>
+    <string name="validation_password_min_length">La password deve contenere almeno 6 caratteri.</string>
+    <string name="validation_password_mismatch">Le password non corrispondono.</string>
 </resources>

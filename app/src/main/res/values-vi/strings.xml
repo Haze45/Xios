@@ -174,4 +174,7 @@
     <string name="forgot_password">Quên mật khẩu?</string>
     <string name="password_reset_email_sent">Nếu có tài khoản cho email này, một liên kết đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư đến của bạn.</string>
     <string name="auth_password_reset_failed">Không thể gửi email đặt lại mật khẩu. Vui lòng thử lại.</string>
+    <string name="validation_invalid_email">Nhập địa chỉ email hợp lệ.</string>
+    <string name="validation_password_min_length">Mật khẩu phải chứa ít nhất 6 ký tự.</string>
+    <string name="validation_password_mismatch">Mật khẩu không khớp.</string>
 </resources>

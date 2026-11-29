@@ -174,4 +174,7 @@
     <string name="forgot_password">پاس ورڈ بھول گئے؟</string>
     <string name="password_reset_email_sent">اگر اس ای میل کے لیے کوئی اکاؤنٹ موجود ہے، تو پاس ورڈ ری سیٹ لنک بھیج دیا گیا ہے۔ براہ کرم اپنا ان باکس چیک کریں۔</string>
     <string name="auth_password_reset_failed">پاس ورڈ ری سیٹ ای میل نہیں بھیجی جا سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="validation_invalid_email">کوئی درست ای میل ایڈریس درج کریں۔</string>
+    <string name="validation_password_min_length">پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔</string>
+    <string name="validation_password_mismatch">پاس ورڈز مماثل نہیں ہیں۔</string>
 </resources>

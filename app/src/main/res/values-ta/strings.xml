@@ -174,4 +174,7 @@
     <string name="forgot_password">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</string>
     <string name="password_reset_email_sent">இந்த மின்னஞ்சலுக்கான கணக்கு இருந்தால், கடவுச்சொல் மீட்டமைப்பு இணைப்பு அனுப்பப்பட்டுள்ளது. உங்கள் இன்பாக்ஸைச் சரிபார்க்கவும்.</string>
     <string name="auth_password_reset_failed">கடவுச்சொல் மீட்டமைப்பு மின்னஞ்சலை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="validation_invalid_email">சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.</string>
+    <string name="validation_password_min_length">கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.</string>
+    <string name="validation_password_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை.</string>
 </resources>

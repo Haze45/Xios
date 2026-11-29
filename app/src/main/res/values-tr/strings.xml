@@ -174,4 +174,7 @@
     <string name="forgot_password">Şifrenizi mi unuttunuz?</string>
     <string name="password_reset_email_sent">Bu e-posta için bir hesap varsa, bir şifre sıfırlama bağlantısı gönderilmiştir. Lütfen gelen kutunuzu kontrol edin.</string>
     <string name="auth_password_reset_failed">Şifre sıfırlama e-postası gönderilemedi. Lütfen tekrar deneyin.</string>
+    <string name="validation_invalid_email">Geçerli bir e-posta adresi girin.</string>
+    <string name="validation_password_min_length">Şifre en az 6 karakter uzunluğunda olmalıdır.</string>
+    <string name="validation_password_mismatch">Şifreler eşleşmiyor.</string>
 </resources>

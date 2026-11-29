@@ -174,4 +174,7 @@
     <string name="forgot_password">Lupa kata sandi?</string>
     <string name="password_reset_email_sent">Jika akun untuk email ini ada, tautan pengaturan ulang kata sandi telah dikirim. Silakan periksa kotak masuk Anda.</string>
     <string name="auth_password_reset_failed">Tidak dapat mengirim email pengaturan ulang kata sandi. Silakan coba lagi.</string>
+    <string name="validation_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="validation_password_min_length">Sandi minimal harus 6 karakter.</string>
+    <string name="validation_password_mismatch">Sandi tidak cocok.</string>
 </resources>

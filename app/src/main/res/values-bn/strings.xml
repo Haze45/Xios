@@ -193,4 +193,7 @@
     <string name="forgot_password">পাসওয়ার্ড ভুলে গেছেন?</string>
     <string name="password_reset_email_sent">যদি এই ইমেলের জন্য কোনও অ্যাকাউন্ট থেকে থাকে, তবে একটি পাসওয়ার্ড রিসেট লিঙ্ক পাঠানো হয়েছে। অনুগ্রহ করে আপনার ইনবক্স চেক করুন।</string>
     <string name="auth_password_reset_failed">পাসওয়ার্ড রিসেট ইমেল পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন。</string>
+    <string name="validation_invalid_email">একটি বৈধ ইমেল ঠিকানা লিখুন।</string>
+    <string name="validation_password_min_length">পাসওয়ার্ডে অন্তত 6টি অক্ষর থাকতে হবে।</string>
+    <string name="validation_password_mismatch">পাসওয়ার্ড মিলছে না।</string>
 </resources>

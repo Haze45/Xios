@@ -174,4 +174,7 @@
     <string name="forgot_password">Забыли пароль?</string>
     <string name="password_reset_email_sent">Если для этого адреса электронной почты существует учетная запись, ссылка для сброса пароля была отправлена. Пожалуйста, проверьте свой почтовый ящик.</string>
     <string name="auth_password_reset_failed">Не удалось отправить письмо для сброса пароля. Пожалуйста, попробуйте еще раз.</string>
+    <string name="validation_invalid_email">Введите действительный адрес электронной почты.</string>
+    <string name="validation_password_min_length">Пароль должен содержать не менее 6 символов.</string>
+    <string name="validation_password_mismatch">Пароли не совпадают.</string>
 </resources>

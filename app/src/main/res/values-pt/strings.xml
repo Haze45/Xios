@@ -174,4 +174,7 @@
     <string name="forgot_password">Esqueceu a senha?</string>
     <string name="password_reset_email_sent">Se existir uma conta para este e-mail, um link de redefinição de senha foi enviado. Verifique sua caixa de entrada.</string>
     <string name="auth_password_reset_failed">Não foi possível enviar o e-mail de redefinição de senha. Tente novamente.</string>
+    <string name="validation_invalid_email">Insira um endereço de e-mail válido.</string>
+    <string name="validation_password_min_length">A senha deve ter pelo menos 6 caracteres.</string>
+    <string name="validation_password_mismatch">As senhas não coincidem.</string>
 </resources>
