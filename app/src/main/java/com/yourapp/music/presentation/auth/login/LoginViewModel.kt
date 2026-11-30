@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.yourapp.music.core.sync.FavoriteSyncManager
 import com.yourapp.music.core.util.Resource
+import com.yourapp.music.data.local.datastore.SettingsDataStore
 import com.yourapp.music.domain.repository.AuthRepository
 import com.yourapp.music.domain.usecase.auth.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,12 +23,34 @@ import kotlin.time.Duration.Companion.milliseconds
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
     private val favoriteSyncManager: FavoriteSyncManager,
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    private val settingsDataStore: SettingsDataStore
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> =
         _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            settingsDataStore.rememberEmailEnabled.collect { enabled ->
+                _uiState.update {
+                    it.copy(rememberEmail = enabled)
+                }
+            }
+        }
+
+        viewModelScope.launch {
+            settingsDataStore.savedLoginEmail.collect { savedEmail ->
+                _uiState.update { current ->
+                    if (current.email.isBlank()) {
+                        current.copy(email = savedEmail)
+                    } else {
+                        current
+                    }
+                }
+            }
+        }
+    }
 
     private var verificationCooldownJob: Job? = null
 
@@ -76,6 +99,18 @@ class LoginViewModel @Inject constructor(
         }
     }
 
+    fun onRememberEmailChange(remember: Boolean) {
+        _uiState.update {
+            it.copy(rememberEmail = remember)
+        }
+
+        viewModelScope.launch {
+            settingsDataStore.setRememberEmailEnabled(
+                remember
+            )
+        }
+    }
+
     fun setGoogleLoading(loading: Boolean) {
         _uiState.update {
             it.copy(
@@ -115,6 +150,12 @@ class LoginViewModel @Inject constructor(
             ) {
                 is Resource.Success -> {
                     favoriteSyncManager.enqueueSync()
+
+                    if (state.rememberEmail) {
+                        settingsDataStore.saveLoginEmail(
+                            state.email
+                        )
+                    }
 
                     _uiState.update {
                         it.copy(

@@ -187,4 +187,5 @@
     <string name="privacy_policy">ਗੋਪਨੀਯਤਾ ਨੀਤੀ</string>
     <string name="resend_verification_email">ਤਸਦੀਕੀਕਰਨ ਈਮੇਲ ਮੁੜ-ਭੇਜੋ</string>
     <string name="resend_verification_countdown">%1$d ਸਕਿੰਟਾਂ ਵਿੱਚ ਮੁੜ-ਭੇਜਣਾ ਉਪਲਬਧ ਹੈ</string>
+    <string name="remember_email">ਮੇਰਾ ਈਮੇਲ ਯਾਦ ਰੱਖੋ</string>
 </resources>

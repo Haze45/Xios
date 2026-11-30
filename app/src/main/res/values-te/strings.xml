@@ -187,4 +187,5 @@
     <string name="privacy_policy">గోప్యతా విధానం</string>
     <string name="resend_verification_email">ధృవీకరణ ఇమెయిల్‌ను మళ్లీ పంపండి</string>
     <string name="resend_verification_countdown">%1$d సెకన్లలో మళ్లీ పంపవచ్చు</string>
+    <string name="remember_email">నా ఇమెయిల్‌ను గుర్తుంచుకోండి</string>
 </resources>

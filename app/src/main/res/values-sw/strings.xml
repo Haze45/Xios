@@ -187,4 +187,5 @@
     <string name="privacy_policy">Sera ya Faragha</string>
     <string name="resend_verification_email">Tuma tena barua pepe ya uthibitishaji</string>
     <string name="resend_verification_countdown">Unaweza kutuma tena baada ya sekunde %1$d</string>
+    <string name="remember_email">Kumbuka barua pepe yangu</string>
 </resources>

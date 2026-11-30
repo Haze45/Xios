@@ -206,4 +206,5 @@
     <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="resend_verification_email">যাচাইকরণ ইমেল পুনরায় পাঠান</string>
     <string name="resend_verification_countdown">%1$d সেকেন্ডের মধ্যে পুনরায় পাঠানো যাবে</string>
+    <string name="remember_email">আমার ইমেইল মনে রাখুন</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="resend_verification_email">Invia di nuovo l\'email di verifica</string>
     <string name="resend_verification_countdown">Nuovo invio disponibile in %1$d secondi</string>
+    <string name="remember_email">Ricorda la mia email</string>
 </resources>

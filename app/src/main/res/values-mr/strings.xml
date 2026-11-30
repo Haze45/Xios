@@ -205,4 +205,5 @@
     <string name="privacy_policy">गोपनीयता धोरण</string>
     <string name="resend_verification_email">पडताळणी ईमेल पुन्हा पाठवा</string>
     <string name="resend_verification_countdown">%1$d सेकंदात पुन्हा पाठवणे उपलब्ध</string>
+    <string name="remember_email">माझा ईमेल लक्षात ठेवा</string>
 </resources>

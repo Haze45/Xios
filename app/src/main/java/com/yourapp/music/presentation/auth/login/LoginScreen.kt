@@ -202,6 +202,23 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = state.rememberEmail,
+                onCheckedChange = viewModel::onRememberEmailChange,
+                enabled = !state.isLoading
+            )
+
+            Text(
+                text = stringResource(R.string.remember_email),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+
         Spacer(Modifier.height(14.dp))
 
         val passwordEmpty = state.password.isEmpty()

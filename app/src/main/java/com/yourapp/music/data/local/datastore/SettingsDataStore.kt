@@ -29,6 +29,12 @@ class SettingsDataStore @Inject constructor(
 
         val LANGUAGE =
             stringPreferencesKey("app_language")
+
+        val REMEMBER_EMAIL =
+            booleanPreferencesKey("remember_login_email")
+
+        val SAVED_LOGIN_EMAIL =
+            stringPreferencesKey("saved_login_email")
     }
 
     val userSettings: Flow<UserSettings> =
@@ -69,6 +75,34 @@ class SettingsDataStore @Inject constructor(
 
             prefs[Keys.LANGUAGE] =
                 settings.language
+        }
+    }
+
+    val rememberEmailEnabled: Flow<Boolean> =
+        dataStore.data.map { prefs ->
+            prefs[Keys.REMEMBER_EMAIL] ?: false
+        }
+
+    val savedLoginEmail: Flow<String> =
+        dataStore.data.map { prefs ->
+            prefs[Keys.SAVED_LOGIN_EMAIL] ?: ""
+        }
+
+    suspend fun setRememberEmailEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.REMEMBER_EMAIL] = enabled
+
+            if (!enabled) {
+                prefs.remove(Keys.SAVED_LOGIN_EMAIL)
+            }
+        }
+    }
+
+    suspend fun saveLoginEmail(email: String) {
+        dataStore.edit { prefs ->
+            if (prefs[Keys.REMEMBER_EMAIL] == true) {
+                prefs[Keys.SAVED_LOGIN_EMAIL] = email.trim()
+            }
         }
     }
 }

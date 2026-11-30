@@ -187,4 +187,5 @@
     <string name="privacy_policy">رازداری کی پالیسی</string>
     <string name="resend_verification_email">تصدیقی ای میل دوبارہ بھیجیں</string>
     <string name="resend_verification_countdown">دوبارہ بھیجنا %1$d سیکنڈ میں دستیاب ہے</string>
+    <string name="remember_email">میرا ای میل یاد رکھیں</string>
 </resources>

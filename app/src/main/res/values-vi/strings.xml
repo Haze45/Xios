@@ -187,4 +187,5 @@
     <string name="privacy_policy">Chính sách bảo mật</string>
     <string name="resend_verification_email">Gửi lại email xác minh</string>
     <string name="resend_verification_countdown">Có thể gửi lại sau %1$d giây</string>
+    <string name="remember_email">Nhớ email của tôi</string>
 </resources>

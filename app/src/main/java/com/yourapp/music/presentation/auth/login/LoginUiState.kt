@@ -2,6 +2,7 @@ package com.yourapp.music.presentation.auth.login
 
 data class LoginUiState(
     val email: String = "",
+    val rememberEmail: Boolean = false,
     val password: String = "",
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
