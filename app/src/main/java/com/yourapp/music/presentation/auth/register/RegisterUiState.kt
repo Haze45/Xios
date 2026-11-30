@@ -14,5 +14,6 @@ data class RegisterUiState(
     val showGoogleLinkDialog: Boolean = false,
     val pendingGoogleIdToken: String? = null,
     val pendingGoogleEmail: String? = null,
-    val googleLinkPassword: String = ""
+    val googleLinkPassword: String = "",
+    val hasAcceptedTerms: Boolean = false,
 )

@@ -27,6 +27,7 @@ import com.yourapp.music.core.theme.TextSecondary
 import com.yourapp.music.presentation.auth.GoogleSignInButton
 import android.util.Patterns
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.platform.LocalUriHandler
 
 @Composable
 fun RegisterScreen(
@@ -35,6 +36,13 @@ fun RegisterScreen(
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    val uriHandler = LocalUriHandler.current
+
+    val privacyPolicyUrl =
+        "https://sites.google.com/view/victer/privacy-policy"
+
+    val termsOfServiceUrl =
+        "https://sites.google.com/view/victer/terms-of-service"
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember {
         mutableStateOf(
@@ -410,6 +418,56 @@ fun RegisterScreen(
             enabled = !state.isLoading,
             modifier = Modifier.fillMaxWidth()
         )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = state.hasAcceptedTerms,
+                onCheckedChange = viewModel::onTermsAcceptanceChange,
+                enabled = !state.isLoading
+            )
+
+            Text(
+                text = stringResource(R.string.terms_acceptance_label),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(
+                onClick = {
+                    uriHandler.openUri(termsOfServiceUrl)
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.terms_of_service),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            Text(
+                text = "•",
+                color = TextSecondary
+            )
+
+            TextButton(
+                onClick = {
+                    uriHandler.openUri(privacyPolicyUrl)
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.privacy_policy),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
 
         state.errorMessage?.let { message ->
             Spacer(Modifier.height(10.dp))

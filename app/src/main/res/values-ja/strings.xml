@@ -181,4 +181,10 @@
     <string name="password_strength_fair">普通のパスワード</string>
     <string name="password_strength_good">良いパスワード</string>
     <string name="password_strength_strong">強いパスワード</string>
+    <string name="auth_terms_required">続行するには、利用規約とプライバシーポリシーに同意してください。</string>
+    <string name="terms_acceptance_label">以下に同意します：</string>
+    <string name="terms_of_service">利用規約</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="resend_verification_email">確認メールを再送信</string>
+    <string name="resend_verification_countdown">%1$d秒後に再送信できます</string>
 </resources>

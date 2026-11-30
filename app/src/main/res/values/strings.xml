@@ -201,4 +201,10 @@
     <string name="password_strength_fair">Fair password</string>
     <string name="password_strength_good">Good password</string>
     <string name="password_strength_strong">Strong password</string>
+    <string name="auth_terms_required">Please accept the Terms of Service and Privacy Policy to continue.</string>
+    <string name="terms_acceptance_label">I agree to the following:</string>
+    <string name="terms_of_service">Terms of Service</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="resend_verification_email">Resend verification email</string>
+    <string name="resend_verification_countdown">Resend available in %1$d seconds</string>
 </resources>

@@ -181,4 +181,10 @@
     <string name="password_strength_fair">ఫర్వాలేదు పాస్‌వర్డ్</string>
     <string name="password_strength_good">మంచి పాస్‌వర్డ్</string>
     <string name="password_strength_strong">బలమైన పాస్‌వర్డ్</string>
+    <string name="auth_terms_required">కొనసాగించడానికి దయచేసి సేవా నిబంధనలు మరియు గోప్యతా విధానాన్ని అంగీకరించండి.</string>
+    <string name="terms_acceptance_label">నేను ఈ క్రింది వాటికి అంగీకరిస్తున్నాను:</string>
+    <string name="terms_of_service">సేవా నిబంధనలు</string>
+    <string name="privacy_policy">గోప్యతా విధానం</string>
+    <string name="resend_verification_email">ధృవీకరణ ఇమెయిల్‌ను మళ్లీ పంపండి</string>
+    <string name="resend_verification_countdown">%1$d సెకన్లలో మళ్లీ పంపవచ్చు</string>
 </resources>

@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Password discreta</string>
     <string name="password_strength_good">Password buona</string>
     <string name="password_strength_strong">Password forte</string>
+    <string name="auth_terms_required">Accetta i Termini di servizio e l\'Informativa sulla privacy per continuare.</string>
+    <string name="terms_acceptance_label">Accetto quanto segue:</string>
+    <string name="terms_of_service">Termini di servizio</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="resend_verification_email">Invia di nuovo l\'email di verifica</string>
+    <string name="resend_verification_countdown">Nuovo invio disponibile in %1$d secondi</string>
 </resources>

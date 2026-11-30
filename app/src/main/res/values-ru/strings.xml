@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Нормальный пароль</string>
     <string name="password_strength_good">Хороший пароль</string>
     <string name="password_strength_strong">Надежный пароль</string>
+    <string name="auth_terms_required">Пожалуйста, примите Условия использования и Политику конфиденциальности, чтобы продолжить.</string>
+    <string name="terms_acceptance_label">Я согласен со следующим:</string>
+    <string name="terms_of_service">Условия использования</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="resend_verification_email">Повторно отправить письмо с подтверждением</string>
+    <string name="resend_verification_countdown">Повторная отправка будет доступна через %1$d сек.</string>
 </resources>

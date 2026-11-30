@@ -181,4 +181,10 @@
     <string name="password_strength_fair">رمز عبور متوسط</string>
     <string name="password_strength_good">رمز عبور خوب</string>
     <string name="password_strength_strong">رمز عبور قوی</string>
+    <string name="auth_terms_required">لطفاً برای ادامه، شرایط خدمات و خط‌مشی رازداری را بپذیرید.</string>
+    <string name="terms_acceptance_label">من با موارد زیر موافقم:</string>
+    <string name="terms_of_service">شرایط خدمات</string>
+    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="resend_verification_email">ارسال مجدد ایمیل تایید</string>
+    <string name="resend_verification_countdown">ارسال مجدد در %1$d ثانیه امکان‌پذیر است</string>
 </resources>

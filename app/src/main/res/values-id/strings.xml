@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Kata sandi lumayan</string>
     <string name="password_strength_good">Kata sandi bagus</string>
     <string name="password_strength_strong">Kata sandi kuat</string>
+    <string name="auth_terms_required">Harap terima Persyaratan Layanan dan Kebijakan Privasi untuk melanjutkan.</string>
+    <string name="terms_acceptance_label">Saya menyetujui hal-hal berikut:</string>
+    <string name="terms_of_service">Persyaratan Layanan</string>
+    <string name="privacy_policy">Kebijakan Privasi</string>
+    <string name="resend_verification_email">Kirim ulang email verifikasi</string>
+    <string name="resend_verification_countdown">Kirim ulang tersedia dalam %1$d detik</string>
 </resources>

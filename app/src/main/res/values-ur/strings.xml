@@ -181,4 +181,10 @@
     <string name="password_strength_fair">درمیانہ پاس ورڈ</string>
     <string name="password_strength_good">اچھا پاس ورڈ</string>
     <string name="password_strength_strong">مضبوط پاس ورڈ</string>
+    <string name="auth_terms_required">براہ کرم جاری رکھنے کے لیے سروس کی شرائط اور پرائیویسی پالیسی کو قبول کریں۔</string>
+    <string name="terms_acceptance_label">میں مندرجہ ذیل سے اتفاق کرتا ہوں:</string>
+    <string name="terms_of_service">سروس کی شرائط</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="resend_verification_email">تصدیقی ای میل دوبارہ بھیجیں</string>
+    <string name="resend_verification_countdown">دوبارہ بھیجنا %1$d سیکنڈ میں دستیاب ہے</string>
 </resources>

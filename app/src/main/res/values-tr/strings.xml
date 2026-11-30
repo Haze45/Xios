@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Orta şifre</string>
     <string name="password_strength_good">İyi şifre</string>
     <string name="password_strength_strong">Güçlü şifre</string>
+    <string name="auth_terms_required">Devam etmek için lütfen Hizmet Şartları ve Gizlilik Politikasını kabul edin.</string>
+    <string name="terms_acceptance_label">Aşağıdakileri kabul ediyorum:</string>
+    <string name="terms_of_service">Hizmet Şartları</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="resend_verification_email">Doğrulama e-postasını yeniden gönder</string>
+    <string name="resend_verification_countdown">Yeniden gönderme %1$d saniye içinde hazır olacak</string>
 </resources>

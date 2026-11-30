@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Mot de passe moyen</string>
     <string name="password_strength_good">Bon mot de passe</string>
     <string name="password_strength_strong">Mot de passe fort</string>
+    <string name="auth_terms_required">Veuillez accepter les conditions d\'utilisation et la politique de confidentialité pour continuer.</string>
+    <string name="terms_acceptance_label">J\'accepte les conditions suivantes :</string>
+    <string name="terms_of_service">Conditions d\'utilisation</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="resend_verification_email">Renvoyer l\'e-mail de vérification</string>
+    <string name="resend_verification_countdown">Renvoi disponible dans %1$d secondes</string>
 </resources>

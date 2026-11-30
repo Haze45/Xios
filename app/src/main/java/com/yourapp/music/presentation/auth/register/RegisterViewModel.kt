@@ -90,6 +90,12 @@ class RegisterViewModel @Inject constructor(
      */
     fun register() {
         val state = _uiState.value
+        if (!state.hasAcceptedTerms) {
+            _uiState.update {
+                it.copy(errorMessage = "auth_terms_required")
+            }
+            return
+        }
 
         viewModelScope.launch {
             _uiState.update {
@@ -154,6 +160,13 @@ class RegisterViewModel @Inject constructor(
         idToken: String,
         googleEmail: String
     ) {
+        if (!_uiState.value.hasAcceptedTerms) {
+            _uiState.update {
+                it.copy(errorMessage = "auth_terms_required")
+            }
+            return
+        }
+
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
@@ -295,6 +308,15 @@ class RegisterViewModel @Inject constructor(
 
                 is Resource.Loading -> Unit
             }
+        }
+    }
+
+    fun onTermsAcceptanceChange(accepted: Boolean) {
+        _uiState.update {
+            it.copy(
+                hasAcceptedTerms = accepted,
+                errorMessage = null
+            )
         }
     }
 }

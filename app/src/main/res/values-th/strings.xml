@@ -181,4 +181,10 @@
     <string name="password_strength_fair">รหัสผ่านพอใช้</string>
     <string name="password_strength_good">รหัสผ่านดี</string>
     <string name="password_strength_strong">รหัสผ่านรัดกุม</string>
+    <string name="auth_terms_required">โปรดยอมรับข้อกำหนดในการให้บริการและนโยบายความเป็นส่วนตัวเพื่อดำเนินการต่อ</string>
+    <string name="terms_acceptance_label">ฉันยอมรับเงื่อนไขต่อไปนี้:</string>
+    <string name="terms_of_service">ข้อกำหนดในการให้บริการ</string>
+    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="resend_verification_email">ส่งอีเมลยืนยันอีกครั้ง</string>
+    <string name="resend_verification_countdown">ส่งอีกครั้งได้ใน %1$d วินาที</string>
 </resources>

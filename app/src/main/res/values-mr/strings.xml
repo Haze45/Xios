@@ -199,4 +199,10 @@
     <string name="password_strength_fair">साधारण पासवर्ड</string>
     <string name="password_strength_good">चांगला पासवर्ड</string>
     <string name="password_strength_strong">मजबूत पासवर्ड</string>
+    <string name="auth_terms_required">पुढे चालू ठेवण्यासाठी कृपया सेवा अटी आणि गोपनीयता धोरण स्वीकारा.</string>
+    <string name="terms_acceptance_label">मी खालील गोष्टींशी सहमत आहे:</string>
+    <string name="terms_of_service">सेवा अटी</string>
+    <string name="privacy_policy">गोपनीयता धोरण</string>
+    <string name="resend_verification_email">पडताळणी ईमेल पुन्हा पाठवा</string>
+    <string name="resend_verification_countdown">%1$d सेकंदात पुन्हा पाठवणे उपलब्ध</string>
 </resources>

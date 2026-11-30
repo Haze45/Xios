@@ -181,4 +181,10 @@
     <string name="password_strength_fair">كلمة مرور مقبولة</string>
     <string name="password_strength_good">كلمة مرور جيدة</string>
     <string name="password_strength_strong">كلمة مرور قوية</string>
+    <string name="auth_terms_required">يرجى قبول شروط الخدمة وسياسة الخصوصية للمتابعة.</string>
+    <string name="terms_acceptance_label">أوافق على ما يلي:</string>
+    <string name="terms_of_service">شروط الخدمة</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="resend_verification_email">إعادة إرسال رسالة التحقق</string>
+    <string name="resend_verification_countdown">إعادة الإرسال متاحة خلال %1$d ثانية</string>
 </resources>

@@ -278,14 +278,28 @@ fun LoginScreen(
             )
         }
 
-        if (state.canResendVerificationEmail) {
+        if (
+            state.canResendVerificationEmail ||
+            state.verificationCooldownSeconds > 0
+        ) {
             Spacer(Modifier.height(8.dp))
 
             TextButton(
                 onClick = viewModel::resendVerificationEmail,
-                enabled = !state.isLoading
+                enabled = !state.isLoading &&
+                        state.verificationCooldownSeconds == 0 &&
+                        state.canResendVerificationEmail
             ) {
-                Text("Resend verification email")
+                Text(
+                    text = if (state.verificationCooldownSeconds > 0) {
+                        stringResource(
+                            R.string.resend_verification_countdown,
+                            state.verificationCooldownSeconds
+                        )
+                    } else {
+                        stringResource(R.string.resend_verification_email)
+                    }
+                )
             }
         }
 

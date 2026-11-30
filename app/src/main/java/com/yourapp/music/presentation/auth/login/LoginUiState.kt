@@ -17,4 +17,5 @@ data class LoginUiState(
     val pendingGoogleEmail: String? = null,
     val googleLinkPassword: String = "",
     val passwordResetSent: Boolean = false,
+    val verificationCooldownSeconds: Int = 0,
 )

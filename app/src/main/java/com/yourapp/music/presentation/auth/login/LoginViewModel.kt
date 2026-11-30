@@ -8,12 +8,15 @@ import com.yourapp.music.core.util.Resource
 import com.yourapp.music.domain.repository.AuthRepository
 import com.yourapp.music.domain.usecase.auth.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
@@ -25,6 +28,30 @@ class LoginViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> =
         _uiState.asStateFlow()
+
+    private var verificationCooldownJob: Job? = null
+
+    private fun startVerificationCooldown() {
+        verificationCooldownJob?.cancel()
+
+        verificationCooldownJob = viewModelScope.launch {
+            for (seconds in 60 downTo 1) {
+                _uiState.update {
+                    it.copy(
+                        verificationCooldownSeconds = seconds
+                    )
+                }
+
+                delay(1000L.milliseconds)
+            }
+
+            _uiState.update {
+                it.copy(
+                    verificationCooldownSeconds = 0
+                )
+            }
+        }
+    }
 
     fun onEmailChange(value: String) {
         _uiState.update {
@@ -122,6 +149,9 @@ class LoginViewModel @Inject constructor(
      */
     fun resendVerificationEmail() {
         val state = _uiState.value
+        if (state.verificationCooldownSeconds > 0) {
+            return
+        }
 
         if (state.email.isBlank() || state.password.isBlank()) {
             _uiState.update {
@@ -157,6 +187,7 @@ class LoginViewModel @Inject constructor(
                             errorMessage = null
                         )
                     }
+                    startVerificationCooldown()
                 }
 
                 is Resource.Error -> {

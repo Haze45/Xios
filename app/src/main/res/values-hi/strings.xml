@@ -199,4 +199,10 @@
     <string name="password_strength_fair">ठीक-ठाक पासवर्ड</string>
     <string name="password_strength_good">अच्छा पासवर्ड</string>
     <string name="password_strength_strong">मज़बूत पासवर्ड</string>
+    <string name="auth_terms_required">कृपया जारी रखने के लिए सेवा की शर्तें और गोपनीयता नीति स्वीकार करें。</string>
+    <string name="terms_acceptance_label">मैं निम्नलिखित से सहमत हूँ:</string>
+    <string name="terms_of_service">सेवा की शर्तें</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="resend_verification_email">सत्यापन ईमेल पुनः भेजें</string>
+    <string name="resend_verification_countdown">पुनः भेजना %1$d सेकंड में उपलब्ध होगा</string>
 </resources>

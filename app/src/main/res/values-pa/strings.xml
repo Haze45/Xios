@@ -181,4 +181,10 @@
     <string name="password_strength_fair">ਠੀਕ-ਠਾਕ ਪਾਸਵਰਡ</string>
     <string name="password_strength_good">ਵਧੀਆ ਪਾਸਵਰਡ</string>
     <string name="password_strength_strong">ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ</string>
+    <string name="auth_terms_required">ਜਾਰੀ ਰੱਖਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨੂੰ ਸਵੀਕਾਰ ਕਰੋ।</string>
+    <string name="terms_acceptance_label">ਮੈਂ ਹੇਠ ਲਿਖੇ ਨਾਲ ਸਹਿਮਤ ਹਾਂ:</string>
+    <string name="terms_of_service">ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ</string>
+    <string name="privacy_policy">ਗੋਪਨੀਯਤਾ ਨੀਤੀ</string>
+    <string name="resend_verification_email">ਤਸਦੀਕੀਕਰਨ ਈਮੇਲ ਮੁੜ-ਭੇਜੋ</string>
+    <string name="resend_verification_countdown">%1$d ਸਕਿੰਟਾਂ ਵਿੱਚ ਮੁੜ-ਭੇਜਣਾ ਉਪਲਬਧ ਹੈ</string>
 </resources>

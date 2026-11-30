@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Ausreichendes Passwort</string>
     <string name="password_strength_good">Gutes Passwort</string>
     <string name="password_strength_strong">Starkes Passwort</string>
+    <string name="auth_terms_required">Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzrichtlinie, um fortzufahren.</string>
+    <string name="terms_acceptance_label">Ich stimme Folgendem zu:</string>
+    <string name="terms_of_service">Nutzungsbedingungen</string>
+    <string name="privacy_policy">Datenschutzrichtlinie</string>
+    <string name="resend_verification_email">Bestätigungs-E-Mail erneut senden</string>
+    <string name="resend_verification_countdown">Erneutes Senden in %1$d Sekunden möglich</string>
 </resources>

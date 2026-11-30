@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Nenosiri la kawaida</string>
     <string name="password_strength_good">Nenosiri zuri</string>
     <string name="password_strength_strong">Nenosiri imara</string>
+    <string name="auth_terms_required">Tafadhali kubali Sheria na Masharti na Sera ya Faragha ili kuendelea.</string>
+    <string name="terms_acceptance_label">Ninakubali yafuatayo:</string>
+    <string name="terms_of_service">Sheria na Masharti</string>
+    <string name="privacy_policy">Sera ya Faragha</string>
+    <string name="resend_verification_email">Tuma tena barua pepe ya uthibitishaji</string>
+    <string name="resend_verification_countdown">Unaweza kutuma tena baada ya sekunde %1$d</string>
 </resources>

@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Contraseña aceptable</string>
     <string name="password_strength_good">Buena contraseña</string>
     <string name="password_strength_strong">Contraseña segura</string>
+    <string name="auth_terms_required">Por favor, acepta los Términos de servicio y la Política de privacidad para continuar.</string>
+    <string name="terms_acceptance_label">Acepto lo siguiente:</string>
+    <string name="terms_of_service">Términos de servicio</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="resend_verification_email">Reenviar correo de verificación</string>
+    <string name="resend_verification_countdown">Reenvío disponible en %1$d segundos</string>
 </resources>

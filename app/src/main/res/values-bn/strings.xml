@@ -200,4 +200,10 @@
     <string name="password_strength_fair">মোটামুটি পাসওয়ার্ড</string>
     <string name="password_strength_good">ভালো পাসওয়ার্ড</string>
     <string name="password_strength_strong">শক্তিশালী পাসওয়ার্ড</string>
+    <string name="auth_terms_required">চালিয়ে যেতে অনুগ্রহ করে পরিষেবার শর্তাবলী এবং গোপনীয়তা নীতি গ্রহণ করুন।</string>
+    <string name="terms_acceptance_label">আমি নিম্নলিখিতগুলিতে সম্মত:</string>
+    <string name="terms_of_service">পরিষেবার শর্তাবলী</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="resend_verification_email">যাচাইকরণ ইমেল পুনরায় পাঠান</string>
+    <string name="resend_verification_countdown">%1$d সেকেন্ডের মধ্যে পুনরায় পাঠানো যাবে</string>
 </resources>

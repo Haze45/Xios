@@ -181,4 +181,10 @@
     <string name="password_strength_fair">一般密碼</string>
     <string name="password_strength_good">良好密碼</string>
     <string name="password_strength_strong">強密碼</string>
+    <string name="auth_terms_required">請接受服務條款和隱私權政策以繼續。</string>
+    <string name="terms_acceptance_label">我同意以下內容：</string>
+    <string name="terms_of_service">服務條款</string>
+    <string name="privacy_policy">隱私權政策</string>
+    <string name="resend_verification_email">重新傳送驗證電子郵件</string>
+    <string name="resend_verification_countdown">%1$d秒後可重新傳送</string>
 </resources>

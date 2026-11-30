@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Senha razoável</string>
     <string name="password_strength_good">Senha boa</string>
     <string name="password_strength_strong">Senha forte</string>
+    <string name="auth_terms_required">Por favor, aceite os Termos de Serviço e a Política de Privacidade para continuar.</string>
+    <string name="terms_acceptance_label">Concordo com o seguinte:</string>
+    <string name="terms_of_service">Termos de Serviço</string>
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="resend_verification_email">Reenviar e-mail de verificação</string>
+    <string name="resend_verification_countdown">Reenvio disponível em %1$d segundos</string>
 </resources>

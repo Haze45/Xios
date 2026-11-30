@@ -181,4 +181,10 @@
     <string name="password_strength_fair">Mật khẩu trung bình</string>
     <string name="password_strength_good">Mật khẩu tốt</string>
     <string name="password_strength_strong">Mật khẩu mạnh</string>
+    <string name="auth_terms_required">Vui lòng chấp nhận Điều khoản dịch vụ và Chính sách bảo mật để tiếp tục.</string>
+    <string name="terms_acceptance_label">Tôi đồng ý với các điều khoản sau:</string>
+    <string name="terms_of_service">Điều khoản dịch vụ</string>
+    <string name="privacy_policy">Chính sách bảo mật</string>
+    <string name="resend_verification_email">Gửi lại email xác minh</string>
+    <string name="resend_verification_countdown">Có thể gửi lại sau %1$d giây</string>
 </resources>
