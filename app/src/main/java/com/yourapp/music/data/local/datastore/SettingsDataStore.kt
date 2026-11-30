@@ -35,6 +35,9 @@ class SettingsDataStore @Inject constructor(
 
         val SAVED_LOGIN_EMAIL =
             stringPreferencesKey("saved_login_email")
+
+        val BIOMETRIC_LOGIN_ENABLED =
+            booleanPreferencesKey("biometric_login_enabled")
     }
 
     val userSettings: Flow<UserSettings> =
@@ -103,6 +106,17 @@ class SettingsDataStore @Inject constructor(
             if (prefs[Keys.REMEMBER_EMAIL] == true) {
                 prefs[Keys.SAVED_LOGIN_EMAIL] = email.trim()
             }
+        }
+    }
+
+    val biometricLoginEnabled: Flow<Boolean> =
+        dataStore.data.map { prefs ->
+            prefs[Keys.BIOMETRIC_LOGIN_ENABLED] ?: false
+        }
+
+    suspend fun setBiometricLoginEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.BIOMETRIC_LOGIN_ENABLED] = enabled
         }
     }
 }

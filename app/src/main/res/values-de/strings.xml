@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Bestätigungs-E-Mail erneut senden</string>
     <string name="resend_verification_countdown">Erneutes Senden in %1$d Sekunden möglich</string>
     <string name="remember_email">Meine E-Mail-Adresse merken</string>
+    <string name="security_section">Sicherheit</string>
+    <string name="biometric_login">Biometrisches Login</string>
+    <string name="biometric_login_description">Verwenden Sie den Fingerabdruck oder die unterstützte Gesichtsauthentifizierung, um Xios zu entsperren</string>
+    <string name="biometric_prompt_title">Biometrisches Login aktivieren</string>
+    <string name="biometric_prompt_subtitle">Bestätigen Sie Ihre Identität, um die biometrische Sicherheit für Xios zu aktivieren</string>
+    <string name="biometric_enabled">Biometrisches Login aktiviert</string>
+    <string name="biometric_unavailable">Biometrische Authentifizierung ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="biometric_not_enrolled">Bitte richten Sie zuerst einen Fingerabdruck oder ein unterstütztes biometrisches Verfahren in Ihren Geräteeinstellungen ein.</string>
+    <string name="biometric_lock_title">Xios ist gesperrt</string>
+    <string name="biometric_lock_description">Authentifizieren Sie sich, um weiterhin Ihre Musik zu hören.</string>
+    <string name="biometric_try_again">Erneut versuchen</string>
+    <string name="biometric_auth_cancelled">Authentifizierung abgebrochen. Xios bleibt gesperrt.</string>
 </resources>

@@ -188,4 +188,16 @@
     <string name="resend_verification_email">ధృవీకరణ ఇమెయిల్‌ను మళ్లీ పంపండి</string>
     <string name="resend_verification_countdown">%1$d సెకన్లలో మళ్లీ పంపవచ్చు</string>
     <string name="remember_email">నా ఇమెయిల్‌ను గుర్తుంచుకోండి</string>
+    <string name="security_section">భద్రత</string>
+    <string name="biometric_login">బయోమెట్రిక్ లాగిన్</string>
+    <string name="biometric_login_description">Xiosను అన్‌లాక్ చేయడానికి వేలిముద్ర లేదా మద్దతు ఉన్న ముఖ ప్రమాణీకరణను ఉపయోగించండి</string>
+    <string name="biometric_prompt_title">బయోమెట్రిక్ లాగిన్‌ని ఆన్ చేయండి</string>
+    <string name="biometric_prompt_subtitle">Xios కోసం బయోమెట్రిక్ భద్రతను ఎనేబుల్ చేయడానికి మీ గుర్తింపును ధృవీకరించండి</string>
+    <string name="biometric_enabled">బయోమెట్రిక్ లాగిన్ ఎనేబుల్ చేయబడింది</string>
+    <string name="biometric_unavailable">ఈ పరికరంలో బయోమెట్రిక్ ప్రమాణీకరణ అందుబాటులో లేదు.</string>
+    <string name="biometric_not_enrolled">దయచేసి ముందుగా మీ పరికర సెట్టింగ్‌లలో వేలిముద్ర లేదా మద్దతు ఉన్న బయోమెట్రిక్‌ను నమోదు చేయండి.</string>
+    <string name="biometric_lock_title">Xios లాక్ చేయబడింది</string>
+    <string name="biometric_lock_description">మీ సంగీతాన్ని వినడం కొనసాగించడానికి ప్రామాణీకరించండి.</string>
+    <string name="biometric_try_again">మళ్ళీ ప్రయత్నించండి</string>
+    <string name="biometric_auth_cancelled">ప్రామాణీకరణ రద్దు చేయబడింది. Xios లాక్ చేయబడి ఉంది.</string>
 </resources>

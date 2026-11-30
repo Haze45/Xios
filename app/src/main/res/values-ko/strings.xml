@@ -188,4 +188,16 @@
     <string name="resend_verification_email">인증 이메일 재전송</string>
     <string name="resend_verification_countdown">%1$d초 후 재전송 가능</string>
     <string name="remember_email">내 이메일 기억하기</string>
+    <string name="security_section">보안</string>
+    <string name="biometric_login">생체 인식 로그인</string>
+    <string name="biometric_login_description">지문 또는 지원되는 얼굴 인증을 사용하여 Xios를 잠금 해제하세요</string>
+    <string name="biometric_prompt_title">생체 인식 로그인 사용</string>
+    <string name="biometric_prompt_subtitle">Xios의 생체 인식 보안을 사용하려면 본인 인증을 하세요.</string>
+    <string name="biometric_enabled">생체 인식 로그인이 설정되었습니다.</string>
+    <string name="biometric_unavailable">이 기기에서는 생체 인증을 사용할 수 없습니다.</string>
+    <string name="biometric_not_enrolled">먼저 기기 설정에서 지문 또는 지원되는 생체 정보를 등록하세요.</string>
+    <string name="biometric_lock_title">Xios가 잠겨 있습니다</string>
+    <string name="biometric_lock_description">음악을 계속 들으려면 인증하세요.</string>
+    <string name="biometric_try_again">다시 시도</string>
+    <string name="biometric_auth_cancelled">인증이 취소되었습니다. Xios는 잠금 상태로 유지됩니다.</string>
 </resources>

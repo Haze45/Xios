@@ -31,4 +31,6 @@ sealed class Screen(val route: String) {
                 "UTF-8"
             )
     }
+
+    object BiometricLock : Screen("biometric_lock")
 }

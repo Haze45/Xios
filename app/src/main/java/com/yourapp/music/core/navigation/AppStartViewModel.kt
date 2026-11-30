@@ -1,22 +1,54 @@
 package com.yourapp.music.core.navigation
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.yourapp.music.data.local.datastore.SettingsDataStore
 import com.yourapp.music.domain.usecase.auth.GetCurrentUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Decides which screen the app should open on, checked once at process
- * start. Firebase Auth persists the signed-in session locally on-device
- * by default, so getCurrentUserUseCase() here is a fast local check
- * (no network call) — if it returns a user, we skip straight past the
- * Login screen instead of forcing the person to log in every launch.
- */
 @HiltViewModel
 class AppStartViewModel @Inject constructor(
-    getCurrentUserUseCase: GetCurrentUserUseCase
+    private val getCurrentUserUseCase: GetCurrentUserUseCase,
+    private val settingsDataStore: SettingsDataStore
 ) : ViewModel() {
 
-    val startDestination: String =
-        if (getCurrentUserUseCase() != null) "main" else Screen.Login.route
+    private val _startDestination =
+        MutableStateFlow<String?>(null)
+
+    val startDestination = _startDestination.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val currentUser = getCurrentUserUseCase()
+
+            val biometricEnabled =
+                settingsDataStore.biometricLoginEnabled.first()
+
+            _startDestination.value = when {
+                currentUser == null -> Screen.Login.route
+
+                biometricEnabled -> Screen.BiometricLock.route
+
+                else -> "main"
+            }
+        }
+    }
+
+    fun checkBiometricEnabled(
+        onResult: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
+            val currentUser = getCurrentUserUseCase()
+
+            val enabled =
+                settingsDataStore.biometricLoginEnabled.first()
+
+            onResult(currentUser != null && enabled)
+        }
+    }
 }

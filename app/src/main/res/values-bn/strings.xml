@@ -207,4 +207,16 @@
     <string name="resend_verification_email">যাচাইকরণ ইমেল পুনরায় পাঠান</string>
     <string name="resend_verification_countdown">%1$d সেকেন্ডের মধ্যে পুনরায় পাঠানো যাবে</string>
     <string name="remember_email">আমার ইমেইল মনে রাখুন</string>
+    <string name="security_section">নিরাপত্তা</string>
+    <string name="biometric_login">বায়োমেট্রিক লগইন</string>
+    <string name="biometric_login_description">Xios আনলক করতে ফিঙ্গারপ্রিন্ট বা সমর্থিত ফেস প্রমাণীকরণ ব্যবহার করুন</string>
+    <string name="biometric_prompt_title">বায়োমেট্রিক লগইন সক্ষম করুন</string>
+    <string name="biometric_prompt_subtitle">Xios এর জন্য বায়োমেট্রিক নিরাপত্তা সক্ষম করতে আপনার পরিচয় যাচাই করুন</string>
+    <string name="biometric_enabled">বায়োমেট্রিক লগইন সক্ষম করা হয়েছে</string>
+    <string name="biometric_unavailable">এই ডিভাইসে বায়োমেট্রিক প্রমাণীকরণ অনুপলব্ধ।</string>
+    <string name="biometric_not_enrolled">অনুগ্রহ করে প্রথমে আপনার ডিভাইস সেটিংসে একটি ফিঙ্গারপ্রিন্ট বা সমর্থিত বায়োমেট্রিক নথিভুক্ত করুন।</string>
+    <string name="biometric_lock_title">Xios লক করা আছে</string>
+    <string name="biometric_lock_description">আপনার মিউজিক শোনা চালিয়ে যেতে প্রমাণীকরণ করুন।</string>
+    <string name="biometric_try_again">আবার চেষ্টা করুন</string>
+    <string name="biometric_auth_cancelled">প্রমাণীকরণ বাতিল করা হয়েছে। Xios লক করা আছে।</string>
 </resources>

@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Kirim ulang email verifikasi</string>
     <string name="resend_verification_countdown">Kirim ulang tersedia dalam %1$d detik</string>
     <string name="remember_email">Ingat email saya</string>
+    <string name="security_section">Keamanan</string>
+    <string name="biometric_login">Login Biometrik</string>
+    <string name="biometric_login_description">Gunakan sidik jari atau autentikasi wajah yang didukung untuk membuka kunci Xios</string>
+    <string name="biometric_prompt_title">Aktifkan Login Biometrik</string>
+    <string name="biometric_prompt_subtitle">Verifikasi identitas Anda untuk mengaktifkan keamanan biometrik untuk Xios</string>
+    <string name="biometric_enabled">Login biometrik diaktifkan</string>
+    <string name="biometric_unavailable">Autentikasi biometrik tidak tersedia di perangkat ini.</string>
+    <string name="biometric_not_enrolled">Harap daftarkan sidik jari atau biometrik yang didukung di pengaturan perangkat Anda terlebih dahulu.</string>
+    <string name="biometric_lock_title">Xios terkunci</string>
+    <string name="biometric_lock_description">Autentikasi untuk terus mendengarkan musik Anda.</string>
+    <string name="biometric_try_again">Coba lagi</string>
+    <string name="biometric_auth_cancelled">Autentikasi dibatalkan. Xios tetap terkunci.</string>
 </resources>

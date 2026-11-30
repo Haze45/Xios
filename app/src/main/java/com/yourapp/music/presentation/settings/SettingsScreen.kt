@@ -1,11 +1,15 @@
 package com.yourapp.music.presentation.settings
 
+import android.widget.Toast
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
@@ -25,8 +29,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.yourapp.music.R
 import com.yourapp.music.core.theme.ErrorRed
@@ -41,6 +48,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    val context = LocalContext.current
     val settings = state.settings
 
     var showLogoutDialog by remember {
@@ -72,8 +80,7 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         showLogoutDialog = false
-                        viewModel.logout()
-                        onLogout()
+                        viewModel.logout(onComplete = onLogout)
                     }
                 ) {
                     Text(
@@ -124,6 +131,134 @@ fun SettingsScreen(
                 it.localizedLabel() to it
             },
             onSelect = viewModel::onStreamingQualityChange
+        )
+
+        SectionTitle(stringResource(R.string.security_section))
+
+        SettingsToggleItem(
+            icon = Icons.Default.Fingerprint,
+            label = stringResource(R.string.biometric_login),
+            subtitle = stringResource(R.string.biometric_login_description),
+            checked = state.biometricLoginEnabled,
+            onCheckedChange = { enabled ->
+
+                if (!enabled) {
+                    viewModel.onBiometricLoginToggle(false)
+                    return@SettingsToggleItem
+                }
+
+                val activity = context as? FragmentActivity
+
+                if (activity == null) {
+                    Toast.makeText(
+                        context,
+                        R.string.biometric_unavailable,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@SettingsToggleItem
+                }
+
+                val biometricManager =
+                    BiometricManager.from(context)
+
+                val authenticators =
+                    BiometricManager.Authenticators.BIOMETRIC_STRONG
+
+                when (
+                    biometricManager.canAuthenticate(
+                        authenticators
+                    )
+                ) {
+                    BiometricManager.BIOMETRIC_SUCCESS -> {
+
+                        val executor =
+                            ContextCompat.getMainExecutor(
+                                context
+                            )
+
+                        val prompt = BiometricPrompt(
+                            activity,
+                            executor,
+                            object :
+                                BiometricPrompt.AuthenticationCallback() {
+
+                                override fun onAuthenticationSucceeded(
+                                    result: BiometricPrompt.AuthenticationResult
+                                ) {
+                                    super.onAuthenticationSucceeded(
+                                        result
+                                    )
+
+                                    viewModel.onBiometricLoginToggle(
+                                        true
+                                    )
+
+                                    Toast.makeText(
+                                        context,
+                                        R.string.biometric_enabled,
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+
+                                override fun onAuthenticationError(
+                                    errorCode: Int,
+                                    errString: CharSequence
+                                ) {
+                                    super.onAuthenticationError(
+                                        errorCode,
+                                        errString
+                                    )
+
+                                    Toast.makeText(
+                                        context,
+                                        errString,
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+
+                            }
+                        )
+
+                        val promptInfo =
+                            BiometricPrompt.PromptInfo.Builder()
+                                .setTitle(
+                                    context.getString(
+                                        R.string.biometric_prompt_title
+                                    )
+                                )
+                                .setSubtitle(
+                                    context.getString(
+                                        R.string.biometric_prompt_subtitle
+                                    )
+                                )
+                                .setNegativeButtonText(
+                                    context.getString(R.string.cancel)
+                                )
+                                .setAllowedAuthenticators(
+                                    authenticators
+                                )
+                                .build()
+
+                        prompt.authenticate(promptInfo)
+                    }
+
+                    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
+                        Toast.makeText(
+                            context,
+                            R.string.biometric_not_enrolled,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+
+                    else -> {
+                        Toast.makeText(
+                            context,
+                            R.string.biometric_unavailable,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
         )
 
         SectionTitle(stringResource(R.string.notifications_section))

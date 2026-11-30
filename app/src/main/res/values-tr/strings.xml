@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Doğrulama e-postasını yeniden gönder</string>
     <string name="resend_verification_countdown">Yeniden gönderme %1$d saniye içinde hazır olacak</string>
     <string name="remember_email">E-postamı hatırla</string>
+    <string name="security_section">Güvenlik</string>
+    <string name="biometric_login">Biyometrik Giriş</string>
+    <string name="biometric_login_description">Xios\'un kilidini açmak için parmak izini veya desteklenen yüz kimlik doğrulamasını kullanın</string>
+    <string name="biometric_prompt_title">Biyometrik Girişi Etkinleştir</string>
+    <string name="biometric_prompt_subtitle">Xios için biyometrik güvenliği etkinleştirmek üzere kimliğinizi doğrulayın</string>
+    <string name="biometric_enabled">Biyometrik giriş etkinleştirildi</string>
+    <string name="biometric_unavailable">Biyometrik kimlik doğrulama bu cihazda kullanılamıyor.</string>
+    <string name="biometric_not_enrolled">Lütfen önce cihaz ayarlarınızdan bir parmak izi veya desteklenen bir biyometrik kaydedin.</string>
+    <string name="biometric_lock_title">Xios kilitli</string>
+    <string name="biometric_lock_description">Müziğinizi dinlemeye devam etmek için kimliğinizi doğrulayın.</string>
+    <string name="biometric_try_again">Tekrar dene</string>
+    <string name="biometric_auth_cancelled">Kimlik doğrulama iptal edildi. Xios kilitli kalmaya devam ediyor.</string>
 </resources>

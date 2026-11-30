@@ -188,4 +188,16 @@
     <string name="resend_verification_email">確認メールを再送信</string>
     <string name="resend_verification_countdown">%1$d秒後に再送信できます</string>
     <string name="remember_email">メールアドレスを記憶する</string>
+    <string name="security_section">セキュリティ</string>
+    <string name="biometric_login">生体認証ログイン</string>
+    <string name="biometric_login_description">指紋またはサポートされている顔認証を使用してXiosのロックを解除します</string>
+    <string name="biometric_prompt_title">生体認証ログインを有効にする</string>
+    <string name="biometric_prompt_subtitle">本人確認を行って、Xiosの生体認証セキュリティを有効にします</string>
+    <string name="biometric_enabled">生体認証ログインが有効になりました</string>
+    <string name="biometric_unavailable">このデバイスでは生体認証を利用できません。</string>
+    <string name="biometric_not_enrolled">まず、デバイスの設定で指紋やサポートされている生体認証を登録してください。</string>
+    <string name="biometric_lock_title">Xiosはロックされています</string>
+    <string name="biometric_lock_description">音楽を聴き続けるには認証してください。</string>
+    <string name="biometric_try_again">再試行</string>
+    <string name="biometric_auth_cancelled">認証がキャンセルされました。Xiosはロックされたままです。</string>
 </resources>

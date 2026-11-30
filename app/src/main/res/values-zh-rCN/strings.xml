@@ -188,4 +188,16 @@
     <string name="resend_verification_email">重新发送验证邮件</string>
     <string name="resend_verification_countdown">%1$d秒后可重新发送</string>
     <string name="remember_email">记住我的电子邮件</string>
+    <string name="security_section">安全</string>
+    <string name="biometric_login">生物识别登录</string>
+    <string name="biometric_login_description">使用指纹或支持的面部身份验证来解锁 Xios</string>
+    <string name="biometric_prompt_title">启用生物识别登录</string>
+    <string name="biometric_prompt_subtitle">验证您的身份以启用 Xios 的生物识别安全</string>
+    <string name="biometric_enabled">已启用生物识别登录</string>
+    <string name="biometric_unavailable">此设备不支持生物识别身份验证。</string>
+    <string name="biometric_not_enrolled">请先在您的设备设置中注册指纹或支持的生物识别技术。</string>
+    <string name="biometric_lock_title">Xios 已锁定</string>
+    <string name="biometric_lock_description">请进行身份验证以继续聆听音乐。</string>
+    <string name="biometric_try_again">重试</string>
+    <string name="biometric_auth_cancelled">身份验证已取消。Xios 保持锁定状态。</string>
 </resources>

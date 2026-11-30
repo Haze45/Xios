@@ -152,4 +152,5 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
+    implementation("androidx.biometric:biometric:1.1.0")
 }

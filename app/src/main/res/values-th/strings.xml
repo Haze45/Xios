@@ -188,4 +188,16 @@
     <string name="resend_verification_email">ส่งอีเมลยืนยันอีกครั้ง</string>
     <string name="resend_verification_countdown">ส่งอีกครั้งได้ใน %1$d วินาที</string>
     <string name="remember_email">จำอีเมลของฉัน</string>
+    <string name="security_section">ความปลอดภัย</string>
+    <string name="biometric_login">เข้าสู่ระบบไบโอเมตริกซ์</string>
+    <string name="biometric_login_description">ใช้ลายนิ้วมือหรือการรับรองความถูกต้องด้วยใบหน้าที่รองรับเพื่อปลดล็อก Xios</string>
+    <string name="biometric_prompt_title">เปิดใช้งานการเข้าสู่ระบบด้วยข้อมูลไบโอเมตริกซ์</string>
+    <string name="biometric_prompt_subtitle">ยืนยันตัวตนของคุณเพื่อเปิดใช้งานการรักษาความปลอดภัยด้วยข้อมูลไบโอเมตริกซ์สำหรับ Xios</string>
+    <string name="biometric_enabled">เปิดใช้งานการเข้าสู่ระบบด้วยข้อมูลไบโอเมตริกซ์แล้ว</string>
+    <string name="biometric_unavailable">การตรวจสอบสิทธิ์ด้วยข้อมูลไบโอเมตริกซ์ไม่พร้อมใช้งานบนอุปกรณ์นี้</string>
+    <string name="biometric_not_enrolled">โปรดลงทะเบียนลายนิ้วมือหรือข้อมูลไบโอเมตริกซ์ที่รองรับในการตั้งค่าอุปกรณ์ของคุณก่อน</string>
+    <string name="biometric_lock_title">Xios ถูกล็อก</string>
+    <string name="biometric_lock_description">ยืนยันตัวตนเพื่อฟังเพลงของคุณต่อ</string>
+    <string name="biometric_try_again">ลองอีกครั้ง</string>
+    <string name="biometric_auth_cancelled">ยกเลิกการตรวจสอบสิทธิ์แล้ว Xios ยังคงถูกล็อค</string>
 </resources>

@@ -188,4 +188,16 @@
     <string name="resend_verification_email">تصدیقی ای میل دوبارہ بھیجیں</string>
     <string name="resend_verification_countdown">دوبارہ بھیجنا %1$d سیکنڈ میں دستیاب ہے</string>
     <string name="remember_email">میرا ای میل یاد رکھیں</string>
+    <string name="security_section">سیکیورٹی</string>
+    <string name="biometric_login">بائیو میٹرک لاگ ان</string>
+    <string name="biometric_login_description">Xios کو غیر مقفل کرنے کے لیے فنگر پرنٹ یا چہرے کی تصدیق کا استعمال کریں۔</string>
+    <string name="biometric_prompt_title">بایومیٹرک لاگ ان کو فعال کریں</string>
+    <string name="biometric_prompt_subtitle">Xios کے لیے بایومیٹرک سیکیورٹی کو فعال کرنے کے لیے اپنی شناخت کی تصدیق کریں</string>
+    <string name="biometric_enabled">بایومیٹرک لاگ ان فعال ہو گیا</string>
+    <string name="biometric_unavailable">اس آلے پر بایومیٹرک تصدیق دستیاب نہیں ہے۔</string>
+    <string name="biometric_not_enrolled">براہ کرم پہلے اپنے آلے کی ترتیبات میں فنگر پرنٹ یا تعاون یافتہ بایومیٹرک درج کریں۔</string>
+    <string name="biometric_lock_title">Xios مقفل ہے</string>
+    <string name="biometric_lock_description">اپنی موسیقی سننا جاری رکھنے کے لیے توثیق کریں۔</string>
+    <string name="biometric_try_again">دوبارہ کوشش کریں</string>
+    <string name="biometric_auth_cancelled">تصدیق منسوخ کر دی گئی۔ Xios مقفل ہے۔</string>
 </resources>

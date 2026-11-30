@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Gửi lại email xác minh</string>
     <string name="resend_verification_countdown">Có thể gửi lại sau %1$d giây</string>
     <string name="remember_email">Nhớ email của tôi</string>
+    <string name="security_section">Bảo mật</string>
+    <string name="biometric_login">Đăng nhập sinh trắc học</string>
+    <string name="biometric_login_description">Sử dụng vân tay hoặc xác thực khuôn mặt được hỗ trợ để mở khóa Xios</string>
+    <string name="biometric_prompt_title">Bật đăng nhập sinh trắc học</string>
+    <string name="biometric_prompt_subtitle">Xác minh danh tính của bạn để bật bảo mật sinh trắc học cho Xios</string>
+    <string name="biometric_enabled">Đã bật đăng nhập sinh trắc học</string>
+    <string name="biometric_unavailable">Xác thực sinh trắc học không khả dụng trên thiết bị này.</string>
+    <string name="biometric_not_enrolled">Vui lòng đăng ký dấu vân tay hoặc sinh trắc học được hỗ trợ trong cài đặt thiết bị của bạn trước.</string>
+    <string name="biometric_lock_title">Xios đã bị khóa</string>
+    <string name="biometric_lock_description">Xác thực để tiếp tục nghe nhạc của bạn.</string>
+    <string name="biometric_try_again">Thử lại</string>
+    <string name="biometric_auth_cancelled">Đã hủy xác thực. Xios vẫn bị khóa.</string>
 </resources>

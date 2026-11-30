@@ -188,4 +188,16 @@
     <string name="resend_verification_email">ਤਸਦੀਕੀਕਰਨ ਈਮੇਲ ਮੁੜ-ਭੇਜੋ</string>
     <string name="resend_verification_countdown">%1$d ਸਕਿੰਟਾਂ ਵਿੱਚ ਮੁੜ-ਭੇਜਣਾ ਉਪਲਬਧ ਹੈ</string>
     <string name="remember_email">ਮੇਰਾ ਈਮੇਲ ਯਾਦ ਰੱਖੋ</string>
+    <string name="security_section">ਸੁਰੱਖਿਆ</string>
+    <string name="biometric_login">ਬਾਇਓਮੈਟ੍ਰਿਕ ਲੌਗਇਨ</string>
+    <string name="biometric_login_description">Xios ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਸਮਰਥਿਤ ਫੇਸ ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਵਰਤੋਂ ਕਰੋ</string>
+    <string name="biometric_prompt_title">ਬਾਇਓਮੈਟ੍ਰਿਕ ਲੌਗਇਨ ਯੋਗ ਕਰੋ</string>
+    <string name="biometric_prompt_subtitle">Xios ਲਈ ਬਾਇਓਮੈਟ੍ਰਿਕ ਸੁਰੱਖਿਆ ਨੂੰ ਯੋਗ ਕਰਨ ਲਈ ਆਪਣੀ ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ</string>
+    <string name="biometric_enabled">ਬਾਇਓਮੈਟ੍ਰਿਕ ਲੌਗਇਨ ਯੋਗ ਕੀਤਾ ਗਿਆ</string>
+    <string name="biometric_unavailable">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਬਾਇਓਮੈਟ੍ਰਿਕ ਪ੍ਰਮਾਣਿਕਤਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="biometric_not_enrolled">ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੀ ਡਿਵਾਈਸ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇੱਕ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਸਮਰਥਿਤ ਬਾਇਓਮੈਟ੍ਰਿਕ ਨੂੰ ਦਰਜ ਕਰੋ।</string>
+    <string name="biometric_lock_title">Xios ਲਾਕ ਹੈ</string>
+    <string name="biometric_lock_description">ਆਪਣਾ ਸੰਗੀਤ ਸੁਣਨਾ ਜਾਰੀ ਰੱਖਣ ਲਈ ਪ੍ਰਮਾਣਿਤ ਕਰੋ।</string>
+    <string name="biometric_try_again">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="biometric_auth_cancelled">ਪ੍ਰਮਾਣੀਕਰਨ ਰੱਦ ਕੀਤਾ ਗਿਆ। Xios ਲੌਕ ਹੈ।</string>
 </resources>

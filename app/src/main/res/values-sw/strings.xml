@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Tuma tena barua pepe ya uthibitishaji</string>
     <string name="resend_verification_countdown">Unaweza kutuma tena baada ya sekunde %1$d</string>
     <string name="remember_email">Kumbuka barua pepe yangu</string>
+    <string name="security_section">Usalama</string>
+    <string name="biometric_login">Kuingia kwa Biometriska</string>
+    <string name="biometric_login_description">Tumia alama ya kidole au uthibitishaji wa uso unaotumika kufungua Xios</string>
+    <string name="biometric_prompt_title">Washa Kuingia kwa Biometriska</string>
+    <string name="biometric_prompt_subtitle">Thibitisha utambulisho wako ili kuwezesha usalama wa biometriska kwa Xios</string>
+    <string name="biometric_enabled">Kuingia kwa biometriska kumewezeshwa</string>
+    <string name="biometric_unavailable">Uthibitishaji wa biometriska haupatikani kwenye kifaa hiki.</string>
+    <string name="biometric_not_enrolled">Tafadhali sajili alama ya kidole au bayometriki inayotumika katika mipangilio ya kifaa chako kwanza.</string>
+    <string name="biometric_lock_title">Xios imefungwa</string>
+    <string name="biometric_lock_description">Thibitisha ili uendelee kusikiliza muziki wako.</string>
+    <string name="biometric_try_again">Jaribu tena</string>
+    <string name="biometric_auth_cancelled">Uthibitishaji umeghairiwa. Xios bado imefungwa.</string>
 </resources>

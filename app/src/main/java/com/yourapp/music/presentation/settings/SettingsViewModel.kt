@@ -2,6 +2,7 @@ package com.yourapp.music.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yourapp.music.data.local.datastore.SettingsDataStore
 import com.yourapp.music.domain.model.AppTheme
 import com.yourapp.music.domain.model.StreamingQuality
 import com.yourapp.music.domain.model.UserSettings
@@ -20,7 +21,8 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     private val getUserSettingsUseCase: GetUserSettingsUseCase,
     private val updateSettingsUseCase: UpdateSettingsUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val logoutUseCase: LogoutUseCase,
+    private val settingsDataStore: SettingsDataStore
 ) : ViewModel() {
 
     private val _uiState =
@@ -38,6 +40,22 @@ class SettingsViewModel @Inject constructor(
                     )
                 }
             }
+        }
+
+        viewModelScope.launch {
+            settingsDataStore.biometricLoginEnabled.collect { enabled ->
+                _uiState.update {
+                    it.copy(biometricLoginEnabled = enabled)
+                }
+            }
+        }
+    }
+
+    fun onBiometricLoginToggle(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsDataStore.setBiometricLoginEnabled(
+                enabled
+            )
         }
     }
 
@@ -79,7 +97,17 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun logout() {
-        logoutUseCase()
+    fun logout(onComplete: () -> Unit) {
+        viewModelScope.launch {
+            try {
+                settingsDataStore.setBiometricLoginEnabled(
+                    false
+                )
+                logoutUseCase()
+                onComplete()
+            } catch (_: Exception) {
+                // Keep the user on Settings if logout fails.
+            }
+        }
     }
 }

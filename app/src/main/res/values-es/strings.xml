@@ -188,4 +188,16 @@
     <string name="resend_verification_email">Reenviar correo de verificación</string>
     <string name="resend_verification_countdown">Reenvío disponible en %1$d segundos</string>
     <string name="remember_email">Recordar mi correo electrónico</string>
+    <string name="security_section">Seguridad</string>
+    <string name="biometric_login">Inicio de sesión biométrico</string>
+    <string name="biometric_login_description">Usa la huella digital o la autenticación facial compatible para desbloquear Xios</string>
+    <string name="biometric_prompt_title">Habilitar inicio de sesión biométrico</string>
+    <string name="biometric_prompt_subtitle">Verifica tu identidad para habilitar la seguridad biométrica de Xios</string>
+    <string name="biometric_enabled">Inicio de sesión biométrico habilitado</string>
+    <string name="biometric_unavailable">La autenticación biométrica no está disponible en este dispositivo.</string>
+    <string name="biometric_not_enrolled">Primero registra una huella digital o un dato biométrico compatible en la configuración de tu dispositivo.</string>
+    <string name="biometric_lock_title">Xios está bloqueado</string>
+    <string name="biometric_lock_description">Autentícate para seguir escuchando tu música.</string>
+    <string name="biometric_try_again">Intentar de nuevo</string>
+    <string name="biometric_auth_cancelled">Autenticación cancelada. Xios sigue bloqueado.</string>
 </resources>

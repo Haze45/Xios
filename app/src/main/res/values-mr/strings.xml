@@ -206,4 +206,16 @@
     <string name="resend_verification_email">पडताळणी ईमेल पुन्हा पाठवा</string>
     <string name="resend_verification_countdown">%1$d सेकंदात पुन्हा पाठवणे उपलब्ध</string>
     <string name="remember_email">माझा ईमेल लक्षात ठेवा</string>
+    <string name="security_section">सुरक्षा</string>
+    <string name="biometric_login">बायोमेट्रिक लॉगिन</string>
+    <string name="biometric_login_description">Xios अनलॉक करण्यासाठी फिंगरप्रिंट किंवा समर्थित फेस ऑथेंटिकेशन वापरा</string>
+    <string name="biometric_prompt_title">बायोमेट्रिक लॉगिन सक्षम करा</string>
+    <string name="biometric_prompt_subtitle">Xios साठी बायोमेट्रिक सुरक्षा सक्षम करण्यासाठी तुमची ओळख सत्यापित करा</string>
+    <string name="biometric_enabled">बायोमेट्रिक लॉगिन सक्षम केले</string>
+    <string name="biometric_unavailable">या डिव्हाइसवर बायोमेट्रिक प्रमाणीकरण अनुपलब्ध आहे.</string>
+    <string name="biometric_not_enrolled">कृपया प्रथम तुमच्या डिव्हाइस सेटिंग्जमध्ये फिंगरप्रिंट किंवा समर्थित बायोमेट्रिकची नोंदणी करा.</string>
+    <string name="biometric_lock_title">Xios लॉक आहे</string>
+    <string name="biometric_lock_description">तुमचे संगीत ऐकणे सुरू ठेवण्यासाठी प्रमाणीकृत करा.</string>
+    <string name="biometric_try_again">पुन्हा प्रयत्न करा</string>
+    <string name="biometric_auth_cancelled">प्रमाणीकरण रद्द केले. Xios लॉकच आहे.</string>
 </resources>

@@ -188,4 +188,16 @@
     <string name="resend_verification_email">ارسال مجدد ایمیل تایید</string>
     <string name="resend_verification_countdown">ارسال مجدد در %1$d ثانیه امکان‌پذیر است</string>
     <string name="remember_email">ایمیل من را به خاطر بسپار</string>
+    <string name="security_section">امنیت</string>
+    <string name="biometric_login">ورود بیومتریک</string>
+    <string name="biometric_login_description">برای باز کردن قفل Xios از اثر انگشت یا احراز هویت چهره پشتیبانی شده استفاده کنید</string>
+    <string name="biometric_prompt_title">فعال‌سازی ورود بیومتریک</string>
+    <string name="biometric_prompt_subtitle">برای فعال کردن امنیت بیومتریک Xios، هویت خود را تأیید کنید</string>
+    <string name="biometric_enabled">ورود بیومتریک فعال شد</string>
+    <string name="biometric_unavailable">احراز هویت بیومتریک در این دستگاه در دسترس نیست.</string>
+    <string name="biometric_not_enrolled">لطفاً ابتدا یک اثر انگشت یا بیومتریک پشتیبانی‌شده را در تنظیمات دستگاه خود ثبت کنید.</string>
+    <string name="biometric_lock_title">Xios قفل است</string>
+    <string name="biometric_lock_description">برای ادامه گوش دادن به موسیقی خود احراز هویت کنید.</string>
+    <string name="biometric_try_again">دوباره امتحان کنید</string>
+    <string name="biometric_auth_cancelled">احراز هویت لغو شد. Xios قفل می‌ماند.</string>
 </resources>

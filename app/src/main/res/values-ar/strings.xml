@@ -188,4 +188,16 @@
     <string name="resend_verification_email">إعادة إرسال رسالة التحقق</string>
     <string name="resend_verification_countdown">إعادة الإرسال متاحة خلال %1$d ثانية</string>
     <string name="remember_email">تذكر بريدي الإلكتروني</string>
+    <string name="security_section">الأمان</string>
+    <string name="biometric_login">تسجيل الدخول البيومتري</string>
+    <string name="biometric_login_description">استخدم بصمة الإصبع أو المصادقة المدعومة للوجه لإلغاء قفل Xios</string>
+    <string name="biometric_prompt_title">تمكين تسجيل الدخول البيومتري</string>
+    <string name="biometric_prompt_subtitle">تحقق من هويتك لتمكين الأمان البيومتري لـ Xios</string>
+    <string name="biometric_enabled">تم تمكين تسجيل الدخول البيومتري</string>
+    <string name="biometric_unavailable">المصادقة البيومترية غير متوفرة على هذا الجهاز.</string>
+    <string name="biometric_not_enrolled">يرجى تسجيل بصمة إصبع أو مقياس حيوي مدعوم في إعدادات جهازك أولاً.</string>
+    <string name="biometric_lock_title">Xios مقفل</string>
+    <string name="biometric_lock_description">قم بالمصادقة لمواصلة الاستماع إلى الموسيقى الخاصة بك.</string>
+    <string name="biometric_try_again">حاول مرة أخرى</string>
+    <string name="biometric_auth_cancelled">تم إلغاء المصادقة. يظل Xios مقفلاً.</string>
 </resources>
