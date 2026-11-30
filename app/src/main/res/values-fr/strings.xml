@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Saisissez une adresse e-mail valide.</string>
     <string name="validation_password_min_length">Le mot de passe doit contenir au moins 6 caractères.</string>
     <string name="validation_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="password_strength_weak">Mot de passe faible</string>
+    <string name="password_strength_fair">Mot de passe moyen</string>
+    <string name="password_strength_good">Bon mot de passe</string>
+    <string name="password_strength_strong">Mot de passe fort</string>
 </resources>

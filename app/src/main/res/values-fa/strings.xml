@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">یک آدرس ایمیل معتبر وارد کنید.</string>
     <string name="validation_password_min_length">رمز عبور باید حداقل ۶ کاراکتر داشته باشد.</string>
     <string name="validation_password_mismatch">رمزهای عبور مطابقت ندارند.</string>
+    <string name="password_strength_weak">رمز عبور ضعیف</string>
+    <string name="password_strength_fair">رمز عبور متوسط</string>
+    <string name="password_strength_good">رمز عبور خوب</string>
+    <string name="password_strength_strong">رمز عبور قوی</string>
 </resources>

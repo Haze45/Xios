@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">చెల్లుబాటు అయ్యే ఇమెయిల్ అడ్రస్‌ను ఎంటర్ చేయండి.</string>
     <string name="validation_password_min_length">పాస్‌వర్డ్ కనీసం 6 అక్షరాలను కలిగి ఉండాలి.</string>
     <string name="validation_password_mismatch">పాస్‌వర్డ్‌లు సరిపోలడం లేదు.</string>
+    <string name="password_strength_weak">బలహీనమైన పాస్‌వర్డ్</string>
+    <string name="password_strength_fair">ఫర్వాలేదు పాస్‌వర్డ్</string>
+    <string name="password_strength_good">మంచి పాస్‌వర్డ్</string>
+    <string name="password_strength_strong">బలమైన పాస్‌వర్డ్</string>
 </resources>

@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Weka anwani halali ya barua pepe.</string>
     <string name="validation_password_min_length">Nenosiri lazima liwe na angalau vibambo 6.</string>
     <string name="validation_password_mismatch">Manenosiri hayalingani.</string>
+    <string name="password_strength_weak">Nenosiri dhaifu</string>
+    <string name="password_strength_fair">Nenosiri la kawaida</string>
+    <string name="password_strength_good">Nenosiri zuri</string>
+    <string name="password_strength_strong">Nenosiri imara</string>
 </resources>

@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.</string>
     <string name="validation_password_min_length">கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.</string>
     <string name="validation_password_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை.</string>
+    <string name="password_strength_weak">பலவீனமான கடவுச்சொல்</string>
+    <string name="password_strength_fair">சுமாரான கடவுச்சொல்</string>
+    <string name="password_strength_good">நல்ல கடவுச்சொல்</string>
+    <string name="password_strength_strong">வலுவான கடவுச்சொல்</string>
 </resources>

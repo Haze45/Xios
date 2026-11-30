@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">请输入有效的电子邮件地址。</string>
     <string name="validation_password_min_length">密码必须至少包含6个字符。</string>
     <string name="validation_password_mismatch">密码不匹配。</string>
+    <string name="password_strength_weak">弱密码</string>
+    <string name="password_strength_fair">一般密码</string>
+    <string name="password_strength_good">良好密码</string>
+    <string name="password_strength_strong">强密码</string>
 </resources>

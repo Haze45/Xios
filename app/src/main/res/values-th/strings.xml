@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">ป้อนที่อยู่อีเมลที่ถูกต้อง</string>
     <string name="validation_password_min_length">รหัสผ่านต้องมีอย่างน้อย 6 อักขระ</string>
     <string name="validation_password_mismatch">รหัสผ่านไม่ตรงกัน</string>
+    <string name="password_strength_weak">รหัสผ่านอ่อนแอ</string>
+    <string name="password_strength_fair">รหัสผ่านพอใช้</string>
+    <string name="password_strength_good">รหัสผ่านดี</string>
+    <string name="password_strength_strong">รหัสผ่านรัดกุม</string>
 </resources>

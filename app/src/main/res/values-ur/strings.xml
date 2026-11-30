@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">کوئی درست ای میل ایڈریس درج کریں۔</string>
     <string name="validation_password_min_length">پاس ورڈ کم از کم 6 حروف پر مشتمل ہونا چاہیے۔</string>
     <string name="validation_password_mismatch">پاس ورڈز مماثل نہیں ہیں۔</string>
+    <string name="password_strength_weak">کمزور پاس ورڈ</string>
+    <string name="password_strength_fair">درمیانہ پاس ورڈ</string>
+    <string name="password_strength_good">اچھا پاس ورڈ</string>
+    <string name="password_strength_strong">مضبوط پاس ورڈ</string>
 </resources>

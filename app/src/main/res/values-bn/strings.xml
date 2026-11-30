@@ -196,4 +196,8 @@
     <string name="validation_invalid_email">একটি বৈধ ইমেল ঠিকানা লিখুন।</string>
     <string name="validation_password_min_length">পাসওয়ার্ডে অন্তত 6টি অক্ষর থাকতে হবে।</string>
     <string name="validation_password_mismatch">পাসওয়ার্ড মিলছে না।</string>
+    <string name="password_strength_weak">দুর্বল পাসওয়ার্ড</string>
+    <string name="password_strength_fair">মোটামুটি পাসওয়ার্ড</string>
+    <string name="password_strength_good">ভালো পাসওয়ার্ড</string>
+    <string name="password_strength_strong">শক্তিশালী পাসওয়ার্ড</string>
 </resources>

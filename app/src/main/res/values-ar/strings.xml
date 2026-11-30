@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">أدخل عنوان بريد إلكتروني صالح.</string>
     <string name="validation_password_min_length">يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل.</string>
     <string name="validation_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="password_strength_weak">كلمة مرور ضعيفة</string>
+    <string name="password_strength_fair">كلمة مرور مقبولة</string>
+    <string name="password_strength_good">كلمة مرور جيدة</string>
+    <string name="password_strength_strong">كلمة مرور قوية</string>
 </resources>

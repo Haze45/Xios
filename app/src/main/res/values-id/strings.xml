@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Masukkan alamat email yang valid.</string>
     <string name="validation_password_min_length">Sandi minimal harus 6 karakter.</string>
     <string name="validation_password_mismatch">Sandi tidak cocok.</string>
+    <string name="password_strength_weak">Kata sandi lemah</string>
+    <string name="password_strength_fair">Kata sandi lumayan</string>
+    <string name="password_strength_good">Kata sandi bagus</string>
+    <string name="password_strength_strong">Kata sandi kuat</string>
 </resources>

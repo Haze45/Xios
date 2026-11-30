@@ -195,4 +195,8 @@
     <string name="validation_invalid_email">कोई मान्य ईमेल पता दर्ज करें.</string>
     <string name="validation_password_min_length">पासवर्ड में कम से कम 6 वर्ण होने चाहिए.</string>
     <string name="validation_password_mismatch">पासवर्ड मेल नहीं खाते.</string>
+    <string name="password_strength_weak">कमज़ोर पासवर्ड</string>
+    <string name="password_strength_fair">ठीक-ठाक पासवर्ड</string>
+    <string name="password_strength_good">अच्छा पासवर्ड</string>
+    <string name="password_strength_strong">मज़बूत पासवर्ड</string>
 </resources>

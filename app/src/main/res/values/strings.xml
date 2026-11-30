@@ -197,4 +197,8 @@
     <string name="validation_invalid_email">Enter a valid email address.</string>
     <string name="validation_password_min_length">Password must contain at least 6 characters.</string>
     <string name="validation_password_mismatch">Passwords do not match.</string>
+    <string name="password_strength_weak">Weak password</string>
+    <string name="password_strength_fair">Fair password</string>
+    <string name="password_strength_good">Good password</string>
+    <string name="password_strength_strong">Strong password</string>
 </resources>

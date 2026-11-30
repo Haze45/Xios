@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Geçerli bir e-posta adresi girin.</string>
     <string name="validation_password_min_length">Şifre en az 6 karakter uzunluğunda olmalıdır.</string>
     <string name="validation_password_mismatch">Şifreler eşleşmiyor.</string>
+    <string name="password_strength_weak">Zayıf şifre</string>
+    <string name="password_strength_fair">Orta şifre</string>
+    <string name="password_strength_good">İyi şifre</string>
+    <string name="password_strength_strong">Güçlü şifre</string>
 </resources>

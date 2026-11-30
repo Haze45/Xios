@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Введите действительный адрес электронной почты.</string>
     <string name="validation_password_min_length">Пароль должен содержать не менее 6 символов.</string>
     <string name="validation_password_mismatch">Пароли не совпадают.</string>
+    <string name="password_strength_weak">Слабый пароль</string>
+    <string name="password_strength_fair">Нормальный пароль</string>
+    <string name="password_strength_good">Хороший пароль</string>
+    <string name="password_strength_strong">Надежный пароль</string>
 </resources>

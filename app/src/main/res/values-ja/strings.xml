@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">有効なメールアドレスを入力してください。</string>
     <string name="validation_password_min_length">パスワードは6文字以上にする必要があります。</string>
     <string name="validation_password_mismatch">パスワードが一致しません。</string>
+    <string name="password_strength_weak">弱いパスワード</string>
+    <string name="password_strength_fair">普通のパスワード</string>
+    <string name="password_strength_good">良いパスワード</string>
+    <string name="password_strength_strong">強いパスワード</string>
 </resources>

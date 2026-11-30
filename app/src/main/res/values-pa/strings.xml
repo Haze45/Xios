@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">ਕੋਈ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਾਖਲ ਕਰੋ।</string>
     <string name="validation_password_min_length">ਪਾਸਵਰਡ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।</string>
     <string name="validation_password_mismatch">ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।</string>
+    <string name="password_strength_weak">ਕਮਜ਼ੋਰ ਪਾਸਵਰਡ</string>
+    <string name="password_strength_fair">ਠੀਕ-ਠਾਕ ਪਾਸਵਰਡ</string>
+    <string name="password_strength_good">ਵਧੀਆ ਪਾਸਵਰਡ</string>
+    <string name="password_strength_strong">ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ</string>
 </resources>

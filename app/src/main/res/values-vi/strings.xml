@@ -177,4 +177,8 @@
     <string name="validation_invalid_email">Nhập địa chỉ email hợp lệ.</string>
     <string name="validation_password_min_length">Mật khẩu phải chứa ít nhất 6 ký tự.</string>
     <string name="validation_password_mismatch">Mật khẩu không khớp.</string>
+    <string name="password_strength_weak">Mật khẩu yếu</string>
+    <string name="password_strength_fair">Mật khẩu trung bình</string>
+    <string name="password_strength_good">Mật khẩu tốt</string>
+    <string name="password_strength_strong">Mật khẩu mạnh</string>
 </resources>

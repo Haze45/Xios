@@ -26,6 +26,7 @@ import com.yourapp.music.core.theme.BackgroundBlack
 import com.yourapp.music.core.theme.TextSecondary
 import com.yourapp.music.presentation.auth.GoogleSignInButton
 import android.util.Patterns
+import androidx.compose.material3.LinearProgressIndicator
 
 @Composable
 fun RegisterScreen(
@@ -262,6 +263,24 @@ fun RegisterScreen(
 
         Spacer(Modifier.height(12.dp))
 
+        val password = state.password
+
+        val passwordStrength = listOf(
+            password.length >= 8,
+            password.any { it.isUpperCase() },
+            password.any { it.isLowerCase() },
+            password.any { it.isDigit() },
+            password.any { !it.isLetterOrDigit() }
+        ).count { it }
+
+        val passwordStrengthLabel = when {
+            password.isEmpty() -> ""
+            password.length < 6 -> stringResource(R.string.password_strength_weak)
+            passwordStrength <= 2 -> stringResource(R.string.password_strength_weak)
+            passwordStrength == 3 -> stringResource(R.string.password_strength_fair)
+            passwordStrength == 4 -> stringResource(R.string.password_strength_good)
+            else -> stringResource(R.string.password_strength_strong)
+        }
         OutlinedTextField(
             value = state.password,
             onValueChange = viewModel::onPasswordChange,
@@ -305,6 +324,43 @@ fun RegisterScreen(
             enabled = !state.isLoading,
             modifier = Modifier.fillMaxWidth()
         )
+        if (password.isNotEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+            ) {
+                LinearProgressIndicator(
+                    progress = { passwordStrength / 5f },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp),
+                    color = when {
+                        passwordStrength <= 2 ->
+                            MaterialTheme.colorScheme.error
+
+                        passwordStrength == 3 ->
+                            MaterialTheme.colorScheme.tertiary
+
+                        passwordStrength == 4 ->
+                            MaterialTheme.colorScheme.secondary
+
+                        else ->
+                            MaterialTheme.colorScheme.primary
+                    },
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+                )
+
+                Spacer(Modifier.height(5.dp))
+
+                Text(
+                    text = passwordStrengthLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
 
         Spacer(Modifier.height(12.dp))
 
