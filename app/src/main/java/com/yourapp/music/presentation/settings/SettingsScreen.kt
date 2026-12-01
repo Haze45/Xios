@@ -5,8 +5,7 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Fingerprint
@@ -55,6 +54,10 @@ fun SettingsScreen(
         mutableStateOf(false)
     }
 
+    var biometricSetupInProgress by remember {
+        mutableStateOf(false)
+    }
+
     val languageOptions =
         AppLanguage.supported.map { language ->
             val label = if (language.code == "system") {
@@ -80,7 +83,16 @@ fun SettingsScreen(
                 TextButton(
                     onClick = {
                         showLogoutDialog = false
-                        viewModel.logout(onComplete = onLogout)
+                        viewModel.logout(
+                            onComplete = onLogout,
+                            onError = { message ->
+                                Toast.makeText(
+                                    context,
+                                    message,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
                     }
                 ) {
                     Text(
@@ -101,112 +113,188 @@ fun SettingsScreen(
         )
     }
 
-    Column(
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = PaddingValues(
+            horizontal = 20.dp,
+            vertical = 20.dp
+        )
     ) {
-        Spacer(Modifier.height(20.dp))
+        item {
+            Column {
+                Spacer(Modifier.height(20.dp))
 
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.headlineMedium
-        )
-
-        SectionTitle(stringResource(R.string.playback_section))
-
-        SelectorRow(
-            icon = {
-                Icon(
-                    Icons.Default.HighQuality,
-                    contentDescription = null
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    style = MaterialTheme.typography.headlineMedium
                 )
-            },
-            title = stringResource(R.string.streaming_quality),
-            subtitle = stringResource(R.string.preferred_audio_quality),
-            selected = settings.streamingQuality.localizedLabel(),
-            options = StreamingQuality.entries.map {
-                it.localizedLabel() to it
-            },
-            onSelect = viewModel::onStreamingQualityChange
-        )
 
-        SectionTitle(stringResource(R.string.security_section))
+                SectionTitle(stringResource(R.string.playback_section))
 
-        SettingsToggleItem(
-            icon = Icons.Default.Fingerprint,
-            label = stringResource(R.string.biometric_login),
-            subtitle = stringResource(R.string.biometric_login_description),
-            checked = state.biometricLoginEnabled,
-            onCheckedChange = { enabled ->
+                SelectorRow(
+                    icon = {
+                        Icon(
+                            Icons.Default.HighQuality,
+                            contentDescription = null
+                        )
+                    },
+                    title = stringResource(R.string.streaming_quality),
+                    subtitle = stringResource(R.string.preferred_audio_quality),
+                    selected = settings.streamingQuality.localizedLabel(),
+                    options = StreamingQuality.entries.map {
+                        it.localizedLabel() to it
+                    },
+                    onSelect = viewModel::onStreamingQualityChange
+                )
 
-                if (!enabled) {
-                    viewModel.onBiometricLoginToggle(false)
-                    return@SettingsToggleItem
-                }
+                SectionTitle(stringResource(R.string.security_section))
 
-                val activity = context as? FragmentActivity
+                SettingsToggleItem(
+                    icon = Icons.Default.Fingerprint,
+                    label = stringResource(R.string.biometric_login),
+                    subtitle = stringResource(R.string.biometric_login_description),
+                    checked = state.biometricLoginEnabled,
+                    onCheckedChange = { enabled ->
 
-                if (activity == null) {
-                    Toast.makeText(
-                        context,
-                        R.string.biometric_unavailable,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    return@SettingsToggleItem
-                }
+                        if (biometricSetupInProgress) {
+                            return@SettingsToggleItem
+                        }
 
-                val biometricManager =
-                    BiometricManager.from(context)
+                        if (!enabled) {
+                            biometricSetupInProgress = true
 
-                val authenticators =
-                    BiometricManager.Authenticators.BIOMETRIC_STRONG
+                            viewModel.onBiometricLoginToggle(
+                                enabled = false,
+                                onComplete = {
+                                    biometricSetupInProgress =
+                                        false
+                                },
+                                onError = { message ->
+                                    biometricSetupInProgress =
+                                        false
 
-                when (
-                    biometricManager.canAuthenticate(
-                        authenticators
-                    )
-                ) {
-                    BiometricManager.BIOMETRIC_SUCCESS -> {
-
-                        val executor =
-                            ContextCompat.getMainExecutor(
-                                context
+                                    Toast.makeText(
+                                        context,
+                                        message,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
                             )
+
+                            return@SettingsToggleItem
+                        }
+
+                        biometricSetupInProgress = true
+
+                        val activity =
+                            context as? FragmentActivity
+
+                        if (activity == null) {
+                            biometricSetupInProgress = false
+
+                            Toast.makeText(
+                                context,
+                                R.string.biometric_unavailable,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            return@SettingsToggleItem
+                        }
+
+                        val biometricManager =
+                            BiometricManager.from(context)
+
+                        val authenticators =
+                            BiometricManager.Authenticators.BIOMETRIC_STRONG
+
+                        if (
+                            biometricManager.canAuthenticate(
+                                authenticators
+                            ) != BiometricManager.BIOMETRIC_SUCCESS
+                        ) {
+                            biometricSetupInProgress = false
+
+                            Toast.makeText(
+                                context,
+                                R.string.biometric_unavailable,
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                            return@SettingsToggleItem
+                        }
+
+                        val cipher =
+                            viewModel.prepareBiometricCipher()
+
+                        if (cipher == null) {
+                            biometricSetupInProgress = false
+
+                            Toast.makeText(
+                                context,
+                                R.string.biometric_unavailable,
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                            return@SettingsToggleItem
+                        }
 
                         val prompt = BiometricPrompt(
                             activity,
-                            executor,
+                            ContextCompat.getMainExecutor(
+                                context
+                            ),
                             object :
                                 BiometricPrompt.AuthenticationCallback() {
 
                                 override fun onAuthenticationSucceeded(
                                     result: BiometricPrompt.AuthenticationResult
                                 ) {
-                                    super.onAuthenticationSucceeded(
-                                        result
-                                    )
+                                    viewModel.onBiometricAuthenticationSucceeded(
+                                        cipher = result.cryptoObject?.cipher,
+                                        onComplete = {
+                                            biometricSetupInProgress =
+                                                false
 
-                                    viewModel.onBiometricLoginToggle(
-                                        true
-                                    )
+                                            Toast.makeText(
+                                                context,
+                                                R.string.biometric_enabled,
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        },
+                                        onError = { message ->
+                                            biometricSetupInProgress =
+                                                false
 
-                                    Toast.makeText(
-                                        context,
-                                        R.string.biometric_enabled,
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                            Toast.makeText(
+                                                context,
+                                                message,
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    )
                                 }
 
                                 override fun onAuthenticationError(
                                     errorCode: Int,
                                     errString: CharSequence
                                 ) {
-                                    super.onAuthenticationError(
-                                        errorCode,
-                                        errString
+                                    viewModel.cancelBiometricEnrollment(
+                                        onComplete = {
+                                            biometricSetupInProgress =
+                                                false
+                                        },
+                                        onError = { message ->
+                                            biometricSetupInProgress =
+                                                false
+
+                                            Toast.makeText(
+                                                context,
+                                                message,
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
                                     )
 
                                     Toast.makeText(
@@ -215,7 +303,6 @@ fun SettingsScreen(
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
-
                             }
                         )
 
@@ -232,208 +319,225 @@ fun SettingsScreen(
                                     )
                                 )
                                 .setNegativeButtonText(
-                                    context.getString(R.string.cancel)
+                                    context.getString(
+                                        R.string.cancel
+                                    )
                                 )
                                 .setAllowedAuthenticators(
                                     authenticators
                                 )
                                 .build()
 
-                        prompt.authenticate(promptInfo)
-                    }
+                        try {
+                            prompt.authenticate(
+                                promptInfo,
+                                BiometricPrompt.CryptoObject(
+                                    cipher
+                                )
+                            )
+                        } catch (exception: Exception) {
+                            viewModel.cancelBiometricEnrollment(
+                                onComplete = {
+                                    biometricSetupInProgress =
+                                        false
+                                },
+                                onError = { message ->
+                                    biometricSetupInProgress =
+                                        false
 
-                    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
-                        Toast.makeText(
-                            context,
-                            R.string.biometric_not_enrolled,
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
+                                    Toast.makeText(
+                                        context,
+                                        message,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            )
 
-                    else -> {
-                        Toast.makeText(
-                            context,
-                            R.string.biometric_unavailable,
-                            Toast.LENGTH_LONG
-                        ).show()
+                            Toast.makeText(
+                                context,
+                                exception.localizedMessage
+                                    ?: context.getString(R.string.biometric_unavailable),
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
                     }
+                )
+
+                SectionTitle(stringResource(R.string.notifications_section))
+
+                SettingsToggleItem(
+                    icon = Icons.Default.Notifications,
+                    label = stringResource(R.string.playback_notification),
+                    subtitle = stringResource(R.string.playback_notification_description),
+                    checked = settings.playbackNotificationsEnabled,
+                    onCheckedChange = viewModel::onPlaybackNotificationsToggle
+                )
+
+                SectionTitle(stringResource(R.string.appearance_section))
+
+                SelectorRow(
+                    icon = {
+                        Icon(
+                            Icons.Default.Palette,
+                            contentDescription = null
+                        )
+                    },
+                    title = stringResource(R.string.theme),
+                    subtitle = stringResource(R.string.choose_app_appearance),
+                    selected = settings.theme.localizedLabel(),
+                    options = AppTheme.entries.map {
+                        it.localizedLabel() to it
+                    },
+                    onSelect = viewModel::onThemeChange
+                )
+
+                SectionTitle(stringResource(R.string.language_section))
+
+                SelectorRow(
+                    icon = {
+                        Icon(
+                            Icons.Default.Language,
+                            contentDescription = null
+                        )
+                    },
+                    title = stringResource(R.string.app_language),
+                    subtitle = stringResource(R.string.choose_preferred_language),
+                    selected = languageOptions
+                        .firstOrNull { it.second == settings.language }
+                        ?.first
+                        ?: stringResource(R.string.language_system_default),
+                    options = languageOptions,
+                    onSelect = viewModel::onLanguageChange
+                )
+
+                Spacer(Modifier.height(28.dp))
+
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = true
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.Logout,
+                        contentDescription = null,
+                        tint = ErrorRed
+                    )
+
+                    Spacer(Modifier.width(8.dp))
+
+                    Text(
+                        stringResource(R.string.logout),
+                        color = ErrorRed
+                    )
                 }
+
+                Spacer(Modifier.height(28.dp))
             }
-        )
-
-        SectionTitle(stringResource(R.string.notifications_section))
-
-        SettingsToggleItem(
-            icon = Icons.Default.Notifications,
-            label = stringResource(R.string.playback_notification),
-            subtitle = stringResource(R.string.playback_notification_description),
-            checked = settings.playbackNotificationsEnabled,
-            onCheckedChange = viewModel::onPlaybackNotificationsToggle
-        )
-
-        SectionTitle(stringResource(R.string.appearance_section))
-
-        SelectorRow(
-            icon = {
-                Icon(
-                    Icons.Default.Palette,
-                    contentDescription = null
-                )
-            },
-            title = stringResource(R.string.theme),
-            subtitle = stringResource(R.string.choose_app_appearance),
-            selected = settings.theme.localizedLabel(),
-            options = AppTheme.entries.map {
-                it.localizedLabel() to it
-            },
-            onSelect = viewModel::onThemeChange
-        )
-
-        SectionTitle(stringResource(R.string.language_section))
-
-        SelectorRow(
-            icon = {
-                Icon(
-                    Icons.Default.Language,
-                    contentDescription = null
-                )
-            },
-            title = stringResource(R.string.app_language),
-            subtitle = stringResource(R.string.choose_preferred_language),
-            selected = languageOptions
-                .firstOrNull { it.second == settings.language }
-                ?.first
-                ?: stringResource(R.string.language_system_default),
-            options = languageOptions,
-            onSelect = viewModel::onLanguageChange
-        )
-
-        Spacer(Modifier.height(28.dp))
-
-        TextButton(
-            onClick = {
-                showLogoutDialog = true
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(
-                Icons.AutoMirrored.Filled.Logout,
-                contentDescription = null,
-                tint = ErrorRed
-            )
-
-            Spacer(Modifier.width(8.dp))
-
-            Text(
-                stringResource(R.string.logout),
-                color = ErrorRed
-            )
         }
-
-        Spacer(Modifier.height(28.dp))
     }
 }
 
 @Composable
 private fun SectionTitle(title: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(
-            top = 22.dp,
-            bottom = 8.dp
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(
+                top = 22.dp,
+                bottom = 8.dp
+            )
         )
-    )
-}
-
-@Composable
-private fun <T> SelectorRow(
-    icon: @Composable () -> Unit,
-    title: String,
-    subtitle: String,
-    selected: String,
-    options: List<Pair<String, T>>,
-    onSelect: (T) -> Unit
-) {
-    var expanded by remember {
-        mutableStateOf(false)
     }
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+    @Composable
+    private fun <T> SelectorRow(
+        icon: @Composable () -> Unit,
+        title: String,
+        subtitle: String,
+        selected: String,
+        options: List<Pair<String, T>>,
+        onSelect: (T) -> Unit
     ) {
-        icon()
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 16.dp)
-        ) {
-            Text(
-                title,
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+        var expanded by remember {
+            mutableStateOf(false)
         }
 
-        Box {
-            TextButton(
-                onClick = {
-                    expanded = true
-                }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            icon()
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 16.dp)
             ) {
                 Text(
-                    selected,
-                    color = MaterialTheme.colorScheme.primary
+                    title,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = {
-                    expanded = false
-                }
-            ) {
-                options.forEach { (label, value) ->
-                    DropdownMenuItem(
-                        text = {
-                            Text(label)
-                        },
-                        onClick = {
-                            onSelect(value)
-                            expanded = false
-                        }
+            Box {
+                TextButton(
+                    onClick = {
+                        expanded = true
+                    }
+                ) {
+                    Text(
+                        selected,
+                        color = MaterialTheme.colorScheme.primary
                     )
+                }
+
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = {
+                        expanded = false
+                    }
+                ) {
+                    options.forEach { (label, value) ->
+                        DropdownMenuItem(
+                            text = {
+                                Text(label)
+                            },
+                            onClick = {
+                                onSelect(value)
+                                expanded = false
+                            }
+                        )
+                    }
                 }
             }
         }
     }
-}
 
-@Composable
-private fun StreamingQuality.localizedLabel(): String =
-    stringResource(
-        when (this) {
-            StreamingQuality.LOW -> R.string.quality_low
-            StreamingQuality.NORMAL -> R.string.quality_normal
-            StreamingQuality.HIGH -> R.string.quality_high
-        }
-    )
+    @Composable
+    private fun StreamingQuality.localizedLabel(): String =
+        stringResource(
+            when (this) {
+                StreamingQuality.LOW -> R.string.quality_low
+                StreamingQuality.NORMAL -> R.string.quality_normal
+                StreamingQuality.HIGH -> R.string.quality_high
+            }
+        )
 
-@Composable
-private fun AppTheme.localizedLabel(): String =
-    stringResource(
-        when (this) {
-            AppTheme.SYSTEM -> R.string.theme_system
-            AppTheme.LIGHT -> R.string.theme_light
-            AppTheme.DARK -> R.string.theme_dark
-        }
-    )
+    @Composable
+    private fun AppTheme.localizedLabel(): String =
+        stringResource(
+            when (this) {
+                AppTheme.SYSTEM -> R.string.theme_system
+                AppTheme.LIGHT -> R.string.theme_light
+                AppTheme.DARK -> R.string.theme_dark
+            }
+        )

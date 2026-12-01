@@ -2,6 +2,7 @@ package com.yourapp.music.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yourapp.music.core.security.BiometricKeyManager
 import com.yourapp.music.data.local.datastore.SettingsDataStore
 import com.yourapp.music.domain.model.AppTheme
 import com.yourapp.music.domain.model.StreamingQuality
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.crypto.Cipher
 import javax.inject.Inject
 
 @HiltViewModel
@@ -22,7 +24,8 @@ class SettingsViewModel @Inject constructor(
     private val getUserSettingsUseCase: GetUserSettingsUseCase,
     private val updateSettingsUseCase: UpdateSettingsUseCase,
     private val logoutUseCase: LogoutUseCase,
-    private val settingsDataStore: SettingsDataStore
+    private val settingsDataStore: SettingsDataStore,
+    private val biometricKeyManager: BiometricKeyManager
 ) : ViewModel() {
 
     private val _uiState =
@@ -51,11 +54,112 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun onBiometricLoginToggle(enabled: Boolean) {
+    fun prepareBiometricCipher(): Cipher? {
+        return try {
+            biometricKeyManager.createKey()
+            biometricKeyManager.createCipher()
+        } catch (exception: Exception) {
+            try {
+                biometricKeyManager.deleteKey()
+            } catch (cleanupException: Exception) {
+                exception.addSuppressed(cleanupException)
+            }
+
+            null
+        }
+    }
+
+    fun onBiometricAuthenticationSucceeded(
+        cipher: Cipher?,
+        onComplete: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         viewModelScope.launch {
-            settingsDataStore.setBiometricLoginEnabled(
-                enabled
-            )
+            try {
+                val authenticatedCipher = cipher
+                    ?: throw IllegalStateException(
+                        "Biometric authentication did not return a valid cipher."
+                    )
+
+                authenticatedCipher.doFinal(byteArrayOf(0x58))
+
+                settingsDataStore.setBiometricLoginEnabled(
+                    true
+                )
+
+                onComplete()
+
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+
+                try {
+                    settingsDataStore.setBiometricLoginEnabled(
+                        false
+                    )
+                    biometricKeyManager.deleteKey()
+                } catch (cleanupException: Exception) {
+                    exception.addSuppressed(cleanupException)
+                }
+
+                onError(
+                    exception.localizedMessage
+                        ?: "Unable to enable biometric login."
+                )
+            }
+        }
+    }
+
+    fun cancelBiometricEnrollment(
+        onComplete: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                settingsDataStore.setBiometricLoginEnabled(
+                    false
+                )
+                biometricKeyManager.deleteKey()
+                onComplete()
+
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                onError(
+                    exception.localizedMessage
+                        ?: "Unable to cancel biometric setup."
+                )
+            }
+        }
+    }
+
+    fun onBiometricLoginToggle(
+        enabled: Boolean,
+        onComplete: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        if (enabled) return
+
+        viewModelScope.launch {
+            try {
+                // Disable biometric login first.
+                settingsDataStore.setBiometricLoginEnabled(
+                    false
+                )
+
+                // Remove the old Keystore key.
+                biometricKeyManager.deleteKey()
+
+                onComplete()
+
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                onError(
+                    exception.localizedMessage
+                        ?: "Unable to disable biometric login completely."
+                )
+            }
         }
     }
 
@@ -97,17 +201,55 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun logout(onComplete: () -> Unit) {
+    fun logout(
+        onComplete: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         viewModelScope.launch {
+            // First, attempt account logout.
+            try {
+                logoutUseCase()
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                onError(
+                    exception.localizedMessage
+                        ?: "Unable to log out. Please try again."
+                )
+                return@launch
+            }
+
+            // Logout succeeded. Clean up biometric settings.
+            val cleanupErrors = mutableListOf<String>()
+
             try {
                 settingsDataStore.setBiometricLoginEnabled(
                     false
                 )
-                logoutUseCase()
-                onComplete()
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
             } catch (_: Exception) {
-                // Keep the user on Settings if logout fails.
+                cleanupErrors.add(
+                    "Unable to disable biometric login."
+                )
             }
+
+            try {
+                biometricKeyManager.deleteKey()
+            } catch (exception: kotlinx.coroutines.CancellationException) {
+                throw exception
+            } catch (_: Exception) {
+                cleanupErrors.add(
+                    "Unable to delete the biometric security key."
+                )
+            }
+
+            // Account logout succeeded, so navigate to Login.
+            if (cleanupErrors.isNotEmpty()) {
+                onError(cleanupErrors.joinToString("\n"))
+            }
+
+            onComplete()
         }
     }
 }

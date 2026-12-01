@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.compose.currentBackStackEntryAsState
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -48,6 +49,12 @@ fun NavGraph(
     val startDestination by
     appStartViewModel.startDestination.collectAsState()
 
+    val currentBackStackEntry by
+    navController.currentBackStackEntryAsState()
+
+    val currentRoute =
+        currentBackStackEntry?.destination?.route
+
     val lifecycleOwner =
         LocalLifecycleOwner.current
 
@@ -55,12 +62,24 @@ fun NavGraph(
         mutableStateOf(false)
     }
 
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
+    var biometricUnlockedForCurrentSession by remember {
+        mutableStateOf(false)
+    }
 
+    DisposableEffect(lifecycleOwner) {
+        val protectedRoutes = setOf(
+            "main",
+            Screen.Player.route,
+            Screen.Search.route,
+            Screen.Favorites.route,
+        )
+
+        val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_STOP -> {
                     wasBackgrounded = true
+                    biometricUnlockedForCurrentSession =
+                        false
                 }
 
                 Lifecycle.Event.ON_START -> {
@@ -72,9 +91,18 @@ fun NavGraph(
                                 val currentRoute =
                                     navController.currentDestination?.route
 
+                                val isProtectedRoute =
+                                    currentRoute in protectedRoutes ||
+                                            currentRoute?.startsWith(
+                                                "playlist_detail/"
+                                            ) == true ||
+                                            currentRoute?.startsWith(
+                                                "album_detail/"
+                                            ) == true
+
                                 if (
-                                    currentRoute !=
-                                    Screen.BiometricLock.route
+                                    isProtectedRoute &&
+                                    currentRoute != Screen.BiometricLock.route
                                 ) {
                                     navController.navigate(
                                         Screen.BiometricLock.route
@@ -99,21 +127,91 @@ fun NavGraph(
         }
     }
 
-    LaunchedEffect(openPlayerFromNotification) {
-        if (openPlayerFromNotification) {
-            navController.navigate(Screen.Player.route) {
-                launchSingleTop = true
+    LaunchedEffect(
+        openPlayerFromNotification,
+        currentRoute,
+        biometricUnlockedForCurrentSession
+    ) {
+        if (!openPlayerFromNotification) {
+            return@LaunchedEffect
+        }
+
+        when (currentRoute) {
+            "main" -> {
+                if (biometricUnlockedForCurrentSession) {
+
+                    navController.navigate(Screen.Player.route) {
+                        launchSingleTop = true
+                    }
+
+                    onPlayerNavigationHandled()
+
+                } else {
+                    // Check whether biometric authentication is required.
+                    appStartViewModel.checkBiometricEnabled { enabled ->
+
+                        if (enabled) {
+                            if (
+                                navController.currentDestination?.route !=
+                                Screen.BiometricLock.route
+                            ) {
+                                navController.navigate(
+                                    Screen.BiometricLock.route
+                                ) {
+                                    launchSingleTop = true
+                                }
+                            }
+
+                        } else {
+
+                            navController.navigate(Screen.Player.route) {
+                                launchSingleTop = true
+                            }
+
+                            onPlayerNavigationHandled()
+                        }
+                    }
+                }
             }
 
-            onPlayerNavigationHandled()
+            Screen.Player.route -> {
+                onPlayerNavigationHandled()
+            }
+
+            else -> Unit
         }
     }
 
     val onLogout: () -> Unit = {
+        biometricUnlockedForCurrentSession = false
+
         navController.navigate(Screen.Login.route) {
-            popUpTo(0)
+            popUpTo(0) {
+                inclusive = true
+            }
         }
     }
+
+    val navigateAfterAuthentication: (String) -> Unit =
+        { popUpToRoute ->
+            biometricUnlockedForCurrentSession = false
+
+            appStartViewModel.checkBiometricReadyAfterAuthentication { shouldLock ->
+
+                navController.navigate("main") {
+                    popUpTo(popUpToRoute) {
+                        inclusive = true
+                    }
+                    launchSingleTop = true
+                }
+
+                if (shouldLock) {
+                    navController.navigate(Screen.BiometricLock.route) {
+                        launchSingleTop = true
+                    }
+                }
+            }
+        }
 
     if (startDestination == null) {
         Box(
@@ -131,11 +229,7 @@ fun NavGraph(
             composable(Screen.Login.route) {
                 LoginScreen(
                     onLoginSuccess = {
-                        navController.navigate("main") {
-                            popUpTo(Screen.Login.route) {
-                                inclusive = true
-                            }
-                        }
+                        navigateAfterAuthentication(Screen.Login.route)
                     },
                     onNavigateToRegister = {
                         navController.navigate(Screen.Register.route)
@@ -146,11 +240,7 @@ fun NavGraph(
             composable(Screen.Register.route) {
                 RegisterScreen(
                     onRegisterSuccess = {
-                        navController.navigate("main") {
-                            popUpTo(Screen.Login.route) {
-                                inclusive = true
-                            }
-                        }
+                        navigateAfterAuthentication(Screen.Login.route)
                     },
                     onNavigateToLogin = {
                         navController.popBackStack()
@@ -161,6 +251,8 @@ fun NavGraph(
             composable(Screen.BiometricLock.route) {
                 BiometricLockScreen(
                     onUnlocked = {
+                        biometricUnlockedForCurrentSession =
+                            true
                         if (navController.previousBackStackEntry != null) {
                             navController.popBackStack()
                         } else {
@@ -173,6 +265,9 @@ fun NavGraph(
                         }
                     },
                     onLogout = {
+                        biometricUnlockedForCurrentSession =
+                            false
+
                         navController.navigate(Screen.Login.route) {
                             popUpTo(0) {
                                 inclusive = true

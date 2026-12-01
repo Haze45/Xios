@@ -39,35 +39,96 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.yourapp.music.R
+import com.yourapp.music.core.security.BiometricKeyManager
 import com.yourapp.music.data.local.datastore.SettingsDataStore
 import com.yourapp.music.domain.usecase.auth.LogoutUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import javax.crypto.Cipher
 import javax.inject.Inject
 
 @HiltViewModel
 class BiometricLockViewModel @Inject constructor(
     private val logoutUseCase: LogoutUseCase,
-    private val settingsDataStore: SettingsDataStore
+    private val settingsDataStore: SettingsDataStore,
+    private val biometricKeyManager: BiometricKeyManager
 ) : ViewModel() {
 
     private var recoveryInProgress = false
 
-    fun recoverToLogin(onComplete: () -> Unit) {
+    fun createUnlockCipher(): Cipher? {
+        return try {
+            biometricKeyManager.createCipher()
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun recoverToLogin(
+        onComplete: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         if (recoveryInProgress) return
 
         recoveryInProgress = true
 
         viewModelScope.launch {
+            // Logout must succeed before we leave the authenticated session.
+            try {
+                logoutUseCase()
+            } catch (exception: CancellationException) {
+                recoveryInProgress = false
+                throw exception
+            } catch (exception: Exception) {
+                recoveryInProgress = false
+
+                onError(
+                    exception.localizedMessage
+                        ?: "Unable to log out. Please try again."
+                )
+                return@launch
+            }
+
+            // Logout succeeded. Cleanup failures must not trap the user
+            // on the biometric screen.
+            var cleanupError: String? = null
+
             try {
                 settingsDataStore.setBiometricLoginEnabled(
                     false
                 )
-                logoutUseCase()
-                onComplete()
-            } catch (_: Exception) {
+            } catch (exception: CancellationException) {
                 recoveryInProgress = false
+                throw exception
+            } catch (exception: Exception) {
+                cleanupError = exception.localizedMessage
+                    ?: "Unable to disable biometric login."
             }
+
+            try {
+                biometricKeyManager.deleteKey()
+            } catch (exception: CancellationException) {
+                recoveryInProgress = false
+                throw exception
+            } catch (exception: Exception) {
+                cleanupError = listOfNotNull(
+                    cleanupError,
+                    exception.localizedMessage
+                        ?: "Unable to remove the biometric security key."
+                ).joinToString("\n")
+            }
+
+            recoveryInProgress = false
+
+            if (cleanupError != null) {
+                onError(
+                    "You have been signed out, but biometric cleanup needs attention: $cleanupError"
+                )
+            }
+
+            // Always leave the lock screen after successful logout.
+            onComplete()
         }
     }
 }
@@ -123,7 +184,33 @@ fun BiometricLockScreen(
                         result: BiometricPrompt.AuthenticationResult
                     ) {
                         promptLaunched = false
-                        currentOnUnlocked()
+
+                        try {
+                            val authenticatedCipher =
+                                result.cryptoObject?.cipher
+                                    ?: throw IllegalStateException(
+                                        "Biometric authentication did not return a valid cipher."
+                                    )
+
+                            // Complete the authenticated Keystore operation.
+                            authenticatedCipher.doFinal(
+                                byteArrayOf(0x58)
+                            )
+
+                            currentOnUnlocked()
+
+                        } catch (_: Exception) {
+                            viewModel.recoverToLogin(
+                                onComplete = currentOnLogout,
+                                onError = { message ->
+                                    Toast.makeText(
+                                        context,
+                                        message,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            )
+                        }
                     }
 
                     override fun onAuthenticationError(
@@ -135,12 +222,21 @@ fun BiometricLockScreen(
                         when (errorCode) {
                             BiometricPrompt.ERROR_NO_BIOMETRICS,
                             BiometricPrompt.ERROR_HW_NOT_PRESENT -> {
-                                viewModel.recoverToLogin {
-                                    currentOnLogout()
-                                }
+                                viewModel.recoverToLogin(
+                                    onComplete = currentOnLogout,
+                                    onError = { message ->
+                                        Toast.makeText(
+                                            context,
+                                            message,
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                )
                             }
 
-                            BiometricPrompt.ERROR_HW_UNAVAILABLE -> {
+                            BiometricPrompt.ERROR_HW_UNAVAILABLE,
+                            BiometricPrompt.ERROR_LOCKOUT,
+                            BiometricPrompt.ERROR_LOCKOUT_PERMANENT -> {
                                 Toast.makeText(
                                     context,
                                     errString,
@@ -158,15 +254,6 @@ fun BiometricLockScreen(
                                 ).show()
                             }
 
-                            BiometricPrompt.ERROR_LOCKOUT,
-                            BiometricPrompt.ERROR_LOCKOUT_PERMANENT -> {
-                                Toast.makeText(
-                                    context,
-                                    errString,
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
-
                             else -> {
                                 Toast.makeText(
                                     context,
@@ -181,7 +268,44 @@ fun BiometricLockScreen(
         }
     }
 
-    // Refresh biometric availability whenever the app resumes.
+    fun authenticateWithKeystore() {
+        if (prompt == null || promptLaunched) return
+
+        val cipher = viewModel.createUnlockCipher()
+
+        if (cipher == null) {
+            viewModel.recoverToLogin(
+                onComplete = currentOnLogout,
+                onError = { message ->
+                    Toast.makeText(
+                        context,
+                        message,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            )
+            return
+        }
+
+        promptLaunched = true
+
+        try {
+            prompt.authenticate(
+                promptInfo,
+                BiometricPrompt.CryptoObject(cipher)
+            )
+        } catch (exception: Exception) {
+            promptLaunched = false
+
+            Toast.makeText(
+                context,
+                exception.localizedMessage
+                    ?: context.getString(R.string.biometric_unavailable),
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
     DisposableEffect(lifecycleOwner, biometricManager) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -199,21 +323,32 @@ fun BiometricLockScreen(
         }
     }
 
-    // Automatically show the prompt once when biometric authentication is available.
     LaunchedEffect(prompt, biometricStatus) {
         when (biometricStatus) {
             BiometricManager.BIOMETRIC_SUCCESS -> {
-                if (prompt != null && !promptLaunched) {
-                    promptLaunched = true
-                    prompt.authenticate(promptInfo)
-                }
+                authenticateWithKeystore()
             }
 
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED,
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
-                viewModel.recoverToLogin {
-                    currentOnLogout()
-                }
+                viewModel.recoverToLogin(
+                    onComplete = currentOnLogout,
+                    onError = { message ->
+                        Toast.makeText(
+                            context,
+                            message,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                )
+            }
+
+            else -> {
+                Toast.makeText(
+                    context,
+                    R.string.biometric_unavailable,
+                    Toast.LENGTH_LONG
+                ).show()
             }
         }
     }
@@ -256,27 +391,51 @@ fun BiometricLockScreen(
 
                 biometricStatus = currentStatus
 
-                if (
-                    currentStatus == BiometricManager.BIOMETRIC_SUCCESS &&
-                    prompt != null &&
-                    !promptLaunched
-                ) {
-                    promptLaunched = true
-                    prompt.authenticate(promptInfo)
+                when (currentStatus) {
+                    BiometricManager.BIOMETRIC_SUCCESS -> {
+                        authenticateWithKeystore()
+                    }
+
+                    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED,
+                    BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
+                        viewModel.recoverToLogin(
+                            onComplete = currentOnLogout,
+                            onError = { message ->
+                                Toast.makeText(
+                                    context,
+                                    message,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        )
+                    }
+
+                    else -> {
+                        Toast.makeText(
+                            context,
+                            R.string.biometric_unavailable,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             },
-            enabled = prompt != null &&
-                    biometricStatus == BiometricManager.BIOMETRIC_SUCCESS &&
-                    !promptLaunched
+            enabled = prompt != null && !promptLaunched
         ) {
             Text(stringResource(R.string.biometric_try_again))
         }
 
         TextButton(
             onClick = {
-                viewModel.recoverToLogin {
-                    currentOnLogout()
-                }
+                viewModel.recoverToLogin(
+                    onComplete = currentOnLogout,
+                    onError = { message ->
+                        Toast.makeText(
+                            context,
+                            message,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                )
             }
         ) {
             Text(stringResource(R.string.logout))
