@@ -67,4 +67,36 @@ class SongRepositoryImpl @Inject constructor(
                 e.message ?: "Couldn't refresh songs", e
             )
         }
+
+    override fun getAllSongsIncludingDevice(): Flow<List<Song>> =
+        songDao.getAllSongsIncludingDevice()
+            .map { list -> list.map { it.toDomain() } }
+
+    override suspend fun syncDeviceSongs(
+        songs: List<Song>
+    ): List<String> {
+        val deviceSongs = songs.filter {
+            it.id.startsWith("device_")
+        }
+
+        val existingIds =
+            songDao.getDeviceSongIds().toSet()
+
+        val currentIds =
+            deviceSongs.map { it.id }.toSet()
+
+        // Save or update currently available Device songs.
+        songDao.upsertSongs(
+            deviceSongs.map { it.toEntity() }
+        )
+
+        // Identify files that disappeared from MediaStore.
+        val removedIds = existingIds - currentIds
+
+        if (removedIds.isNotEmpty()) {
+            songDao.deleteSongsByIds(removedIds.toList())
+        }
+
+        return removedIds.toList()
+    }
 }

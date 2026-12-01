@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">ਆਪਣਾ ਸੰਗੀਤ ਸੁਣਨਾ ਜਾਰੀ ਰੱਖਣ ਲਈ ਪ੍ਰਮਾਣਿਤ ਕਰੋ।</string>
     <string name="biometric_try_again">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="biometric_auth_cancelled">ਪ੍ਰਮਾਣੀਕਰਨ ਰੱਦ ਕੀਤਾ ਗਿਆ। Xios ਲੌਕ ਹੈ।</string>
+    <string name="device">ਡਿਵਾਈਸ</string>
 </resources>

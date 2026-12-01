@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">音楽を聴き続けるには認証してください。</string>
     <string name="biometric_try_again">再試行</string>
     <string name="biometric_auth_cancelled">認証がキャンセルされました。Xiosはロックされたままです。</string>
+    <string name="device">デバイス</string>
 </resources>

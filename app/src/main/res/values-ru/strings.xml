@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Пройдите аутентификацию, чтобы продолжить слушать музыку.</string>
     <string name="biometric_try_again">Повторить попытку</string>
     <string name="biometric_auth_cancelled">Аутентификация отменена. Xios остается заблокированным.</string>
+    <string name="device">Устройство</string>
 </resources>

@@ -20,4 +20,6 @@ interface PlaylistRepository {
     suspend fun renamePlaylist(playlistId: String, newTitle: String): Resource<Unit>
     suspend fun deletePlaylist(playlistId: String): Resource<Unit>
     suspend fun refreshPlaylists(): Resource<Unit>
+
+    suspend fun removeDeviceSongsFromPlaylists(songIds: List<String>)
 }

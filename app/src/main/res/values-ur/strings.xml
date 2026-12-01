@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">اپنی موسیقی سننا جاری رکھنے کے لیے توثیق کریں۔</string>
     <string name="biometric_try_again">دوبارہ کوشش کریں</string>
     <string name="biometric_auth_cancelled">تصدیق منسوخ کر دی گئی۔ Xios مقفل ہے۔</string>
+    <string name="device">ڈیوائس</string>
 </resources>

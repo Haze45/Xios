@@ -218,4 +218,5 @@
     <string name="biometric_lock_description">तुमचे संगीत ऐकणे सुरू ठेवण्यासाठी प्रमाणीकृत करा.</string>
     <string name="biometric_try_again">पुन्हा प्रयत्न करा</string>
     <string name="biometric_auth_cancelled">प्रमाणीकरण रद्द केले. Xios लॉकच आहे.</string>
+    <string name="device">डिव्हाइस</string>
 </resources>

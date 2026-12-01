@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">برای ادامه گوش دادن به موسیقی خود احراز هویت کنید.</string>
     <string name="biometric_try_again">دوباره امتحان کنید</string>
     <string name="biometric_auth_cancelled">احراز هویت لغو شد. Xios قفل می‌ماند.</string>
+    <string name="device">دستگاه</string>
 </resources>

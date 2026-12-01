@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Xác thực để tiếp tục nghe nhạc của bạn.</string>
     <string name="biometric_try_again">Thử lại</string>
     <string name="biometric_auth_cancelled">Đã hủy xác thực. Xios vẫn bị khóa.</string>
+    <string name="device">Thiết bị</string>
 </resources>

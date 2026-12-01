@@ -12,6 +12,10 @@ interface SongRepository {
     suspend fun getTrendingSongs(): Resource<List<Song>>
     suspend fun getNewReleases(): Resource<List<Song>>
 
+    fun getAllSongsIncludingDevice(): Flow<List<Song>>
+
+    suspend fun syncDeviceSongs(songs: List<Song>): List<String>
+
     /** Pulls fresh data from Supabase and upserts into Room. Call on screen load / pull-to-refresh. */
     suspend fun refreshSongs(): Resource<Unit>
 }

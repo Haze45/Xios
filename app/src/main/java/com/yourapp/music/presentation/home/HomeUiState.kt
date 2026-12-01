@@ -5,7 +5,7 @@ import com.yourapp.music.domain.model.Song
 
 enum class HomeFilter {
     ALL,
-    NEW_RELEASE
+    DEVICE
 }
 
 data class HomeUiState(

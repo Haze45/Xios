@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">قم بالمصادقة لمواصلة الاستماع إلى الموسيقى الخاصة بك.</string>
     <string name="biometric_try_again">حاول مرة أخرى</string>
     <string name="biometric_auth_cancelled">تم إلغاء المصادقة. يظل Xios مقفلاً.</string>
+    <string name="device">جهاز</string>
 </resources>

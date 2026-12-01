@@ -22,9 +22,18 @@ interface FavoriteDao {
     fun getFavoriteSongs(userId: String): Flow<List<SongEntity>>
 
     @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE songId = :songId AND userId = :userId AND isDeleted = 0)")
-    fun isFavorite(songId: String, userId: String): Flow<Boolean>
+    fun isFavorite(
+        songId: String,
+        userId: String
+    ): Flow<Boolean>
 
-    @Query("SELECT * FROM favorites WHERE isSynced = 0")
+    @Query(
+        """
+    SELECT * FROM favorites
+    WHERE isSynced = 0
+    AND songId NOT LIKE 'device_%'
+    """
+    )
     suspend fun getUnsyncedFavorites(): List<FavoriteEntity>
 
     @Upsert
@@ -38,4 +47,7 @@ interface FavoriteDao {
 
     @Query("UPDATE favorites SET isSynced = 1 WHERE songId = :songId AND userId = :userId")
     suspend fun markSynced(songId: String, userId: String)
+
+    @Query("DELETE FROM favorites WHERE songId IN (:songIds)")
+    suspend fun deleteFavoritesForSongs(songIds: List<String>)
 }

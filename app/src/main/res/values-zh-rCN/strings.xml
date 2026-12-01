@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">请进行身份验证以继续聆听音乐。</string>
     <string name="biometric_try_again">重试</string>
     <string name="biometric_auth_cancelled">身份验证已取消。Xios 保持锁定状态。</string>
+    <string name="device">设备</string>
 </resources>

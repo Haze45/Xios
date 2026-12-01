@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Müziğinizi dinlemeye devam etmek için kimliğinizi doğrulayın.</string>
     <string name="biometric_try_again">Tekrar dene</string>
     <string name="biometric_auth_cancelled">Kimlik doğrulama iptal edildi. Xios kilitli kalmaya devam ediyor.</string>
+    <string name="device">Cihaz</string>
 </resources>

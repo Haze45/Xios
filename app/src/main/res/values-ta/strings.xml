@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">உங்கள் இசையைத் தொடர்ந்து கேட்க அங்கீகரிக்கவும்.</string>
     <string name="biometric_try_again">மீண்டும் முயல்க</string>
     <string name="biometric_auth_cancelled">அங்கீகாரம் ரத்து செய்யப்பட்டது. Xios பூட்டப்பட்டுள்ளது.</string>
+    <string name="device">சாதனம்</string>
 </resources>

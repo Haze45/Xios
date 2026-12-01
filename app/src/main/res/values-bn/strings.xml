@@ -219,4 +219,5 @@
     <string name="biometric_lock_description">আপনার মিউজিক শোনা চালিয়ে যেতে প্রমাণীকরণ করুন।</string>
     <string name="biometric_try_again">আবার চেষ্টা করুন</string>
     <string name="biometric_auth_cancelled">প্রমাণীকরণ বাতিল করা হয়েছে। Xios লক করা আছে।</string>
+    <string name="device">ডিভাইস</string>
 </resources>

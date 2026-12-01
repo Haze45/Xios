@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Autentikasi untuk terus mendengarkan musik Anda.</string>
     <string name="biometric_try_again">Coba lagi</string>
     <string name="biometric_auth_cancelled">Autentikasi dibatalkan. Xios tetap terkunci.</string>
+    <string name="device">Perangkat</string>
 </resources>

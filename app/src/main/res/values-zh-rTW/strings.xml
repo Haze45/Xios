@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">請進行身分驗證以繼續聆聽音樂。</string>
     <string name="biometric_try_again">重試</string>
     <string name="biometric_auth_cancelled">驗證已取消。Xios 保持鎖定狀態。</string>
+    <string name="device">裝置</string>
 </resources>

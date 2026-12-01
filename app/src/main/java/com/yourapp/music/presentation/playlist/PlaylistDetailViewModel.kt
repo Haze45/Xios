@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.yourapp.music.core.util.Resource
 import com.yourapp.music.domain.usecase.playlist.ObservePlaylistByIdUseCase
 import com.yourapp.music.domain.usecase.playlist.RemoveSongFromPlaylistUseCase
-import com.yourapp.music.domain.usecase.song.GetAllSongsUseCase
+import com.yourapp.music.domain.usecase.song.GetAllSongsIncludingDeviceUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +20,7 @@ import javax.inject.Inject
 class PlaylistDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val observePlaylistByIdUseCase: ObservePlaylistByIdUseCase,
-    private val getAllSongsUseCase: GetAllSongsUseCase,
+    private val getAllSongsIncludingDeviceUseCase: GetAllSongsIncludingDeviceUseCase,
     private val removeSongFromPlaylistUseCase: RemoveSongFromPlaylistUseCase
 ) : ViewModel() {
 
@@ -35,15 +35,6 @@ class PlaylistDetailViewModel @Inject constructor(
     init {
         load()
     }
-
-    /**
-     * Fully live: combines the playlist itself (Room-backed) with the
-     * cached song list, so if a song is added to THIS playlist from
-     * anywhere else in the app — e.g. the Player screen's Add to Playlist
-     * sheet — while this screen happens to already be open, both the
-     * header's song count and the visible song list update immediately,
-     * with no manual refresh needed.
-     */
     private fun load() {
         if (playlistId.isBlank()) {
             _uiState.update { it.copy(errorMessage = "playlist_not_found") }
@@ -54,7 +45,7 @@ class PlaylistDetailViewModel @Inject constructor(
 
             combine(
                 observePlaylistByIdUseCase(playlistId),
-                getAllSongsUseCase()
+                getAllSongsIncludingDeviceUseCase()
             ) { playlist, allSongs ->
                 playlist to allSongs
             }.collect { (playlist, allSongs) ->

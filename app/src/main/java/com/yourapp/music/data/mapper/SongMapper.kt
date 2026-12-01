@@ -38,3 +38,14 @@ fun SongDto.toDomain() = Song(
     isNewRelease = is_new_release,
     isTrending = is_trending
 )
+
+fun Song.toEntity() = SongEntity(
+    id = id,
+    title = title,
+    artist = artist,
+    album = album,
+    genre = genre,
+    albumArtUrl = albumArtUrl,
+    audioUrl = audioUrl,
+    durationMs = durationMs
+)

@@ -15,4 +15,6 @@ interface FavoriteRepository {
 
     /** Called by SyncWorker: pushes local unsynced changes, then pulls remote favorites to merge in. */
     suspend fun syncFavorites(userId: String): Resource<Unit>
+
+    suspend fun removeDeviceFavorites(songIds: List<String>)
 }

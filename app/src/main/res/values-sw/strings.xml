@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Thibitisha ili uendelee kusikiliza muziki wako.</string>
     <string name="biometric_try_again">Jaribu tena</string>
     <string name="biometric_auth_cancelled">Uthibitishaji umeghairiwa. Xios bado imefungwa.</string>
+    <string name="device">Kifaa</string>
 </resources>

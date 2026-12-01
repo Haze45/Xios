@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">Autentícate para seguir escuchando tu música.</string>
     <string name="biometric_try_again">Intentar de nuevo</string>
     <string name="biometric_auth_cancelled">Autenticación cancelada. Xios sigue bloqueado.</string>
+    <string name="device">Dispositivo</string>
 </resources>

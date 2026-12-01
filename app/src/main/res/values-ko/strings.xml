@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">음악을 계속 들으려면 인증하세요.</string>
     <string name="biometric_try_again">다시 시도</string>
     <string name="biometric_auth_cancelled">인증이 취소되었습니다. Xios는 잠금 상태로 유지됩니다.</string>
+    <string name="device">기기</string>
 </resources>

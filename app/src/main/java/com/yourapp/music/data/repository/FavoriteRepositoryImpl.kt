@@ -27,46 +27,78 @@ class FavoriteRepositoryImpl @Inject constructor(
 ) : FavoriteRepository {
 
     override fun getFavoriteSongs(userId: String): Flow<List<Song>> =
-        favoriteDao.getFavoriteSongs(userId).map { list -> list.map { it.toDomain() } }
+        favoriteDao.getFavoriteSongs(userId)
+            .map { list -> list.map { it.toDomain() } }
 
-    override fun isFavorite(songId: String, userId: String): Flow<Boolean> =
+    override fun isFavorite(
+        songId: String,
+        userId: String
+    ): Flow<Boolean> =
         favoriteDao.isFavorite(songId, userId)
 
-    override suspend fun addFavorite(songId: String, userId: String) {
+    override suspend fun addFavorite(
+        songId: String,
+        userId: String
+    ) {
         favoriteDao.upsertFavorite(
             FavoriteEntity(
                 songId = songId,
                 userId = userId,
                 addedAt = System.currentTimeMillis(),
-                isSynced = false,
+                isSynced = songId.startsWith("device_"),
                 isDeleted = false
             )
         )
     }
 
-    override suspend fun removeFavorite(songId: String, userId: String) {
+    override suspend fun removeFavorite(
+        songId: String,
+        userId: String
+    ) {
         favoriteDao.markDeleted(songId, userId)
     }
 
-    override suspend fun syncFavorites(userId: String): Resource<Unit> = try {
-        // 1. Push local unsynced changes (additions and soft-deletes) up to Supabase.
-        val unsynced = favoriteDao.getUnsyncedFavorites()
-        unsynced.forEach { local ->
-            if (local.isDeleted) {
-                favoriteApi.deleteFavorite(local.songId, local.userId)
-            } else {
-                favoriteApi.upsertFavorite(local.toDto())
+    override suspend fun syncFavorites(userId: String): Resource<Unit> =
+        try {
+            // 1. Push local unsynced changes (additions and soft-deletes) up to Supabase.
+            val unsynced =
+                favoriteDao.getUnsyncedFavorites()
+            unsynced.forEach { local ->
+                if (local.isDeleted) {
+                    favoriteApi.deleteFavorite(
+                        local.songId,
+                        local.userId
+                    )
+                } else {
+                    favoriteApi.upsertFavorite(local.toDto())
+                }
+                favoriteDao.markSynced(
+                    local.songId,
+                    local.userId
+                )
             }
-            favoriteDao.markSynced(local.songId, local.userId)
+
+            // 2. Pull remote favorites down so favorites added on another device show up here.
+            val remote = favoriteApi.getFavorites(userId)
+            favoriteDao.upsertFavorites(remote.map {
+                it.toEntity(
+                    isSynced = true
+                )
+            })
+
+            Resource.Success(Unit)
+        } catch (e: Exception) {
+            // Non-fatal: local Room state is untouched, next sync attempt will retry.
+            Resource.Error(
+                e.message ?: "Couldn't sync favorites", e
+            )
         }
 
-        // 2. Pull remote favorites down so favorites added on another device show up here.
-        val remote = favoriteApi.getFavorites(userId)
-        favoriteDao.upsertFavorites(remote.map { it.toEntity(isSynced = true) })
+    override suspend fun removeDeviceFavorites(
+        songIds: List<String>
+    ) {
+        if (songIds.isEmpty()) return
 
-        Resource.Success(Unit)
-    } catch (e: Exception) {
-        // Non-fatal: local Room state is untouched, next sync attempt will retry.
-        Resource.Error(e.message ?: "Couldn't sync favorites", e)
+        favoriteDao.deleteFavoritesForSongs(songIds)
     }
 }

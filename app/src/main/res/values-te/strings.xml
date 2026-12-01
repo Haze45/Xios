@@ -200,4 +200,5 @@
     <string name="biometric_lock_description">మీ సంగీతాన్ని వినడం కొనసాగించడానికి ప్రామాణీకరించండి.</string>
     <string name="biometric_try_again">మళ్ళీ ప్రయత్నించండి</string>
     <string name="biometric_auth_cancelled">ప్రామాణీకరణ రద్దు చేయబడింది. Xios లాక్ చేయబడి ఉంది.</string>
+    <string name="device">పరికరం</string>
 </resources>

@@ -9,12 +9,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +37,7 @@ import com.yourapp.music.presentation.components.FeaturedPlaylistCard
 import com.yourapp.music.presentation.components.FilterPill
 import com.yourapp.music.presentation.components.ShimmerAlbumCard
 import com.yourapp.music.presentation.components.ShimmerSongCard
+import com.yourapp.music.presentation.device.DeviceMusicContent
 
 @Composable
 fun HomeScreen(
@@ -46,19 +51,27 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    var deviceSearchQuery by rememberSaveable {
+        mutableStateOf("")
+    }
+
+    var showDeviceSearch by rememberSaveable {
+        mutableStateOf(false)
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
-            .padding(bottom = 160.dp)
     ) {
+
+        // Home header
         Spacer(Modifier.height(16.dp))
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -83,7 +96,20 @@ fun HomeScreen(
             }
 
             Row {
-                IconButton(onClick = onSearchClick) {
+                IconButton(
+                    onClick = {
+                        if (state.selectedFilter == HomeFilter.DEVICE) {
+                            showDeviceSearch =
+                                !showDeviceSearch
+
+                            if (!showDeviceSearch) {
+                                deviceSearchQuery = ""
+                            }
+                        } else {
+                            onSearchClick()
+                        }
+                    }
+                ) {
                     Icon(
                         Icons.Filled.Search,
                         contentDescription = stringResource(
@@ -107,17 +133,20 @@ fun HomeScreen(
 
         if (state.userName.isNotBlank()) {
             Text(
-                stringResource(
+                text = stringResource(
                     R.string.home_greeting,
                     state.userName
                 ),
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.padding(horizontal = 20.dp)
             )
         }
 
         Spacer(Modifier.height(16.dp))
 
+        // All / Device filters
         LazyRow(
+            modifier = Modifier.padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(HomeFilter.entries.toList()) { filter ->
@@ -131,189 +160,260 @@ fun HomeScreen(
             }
         }
 
-        Spacer(Modifier.height(24.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+        if (
+            state.selectedFilter == HomeFilter.DEVICE &&
+            showDeviceSearch
         ) {
-            Text(
-                stringResource(R.string.picked_for_you),
-                style = MaterialTheme.typography.titleLarge
-            )
-
-            TextButton(
-                onClick = viewModel::refreshPersonalizedRecommendations,
-                enabled = !state.isRecommendationsLoading
-            ) {
-                Text(
-                    stringResource(R.string.refresh),
-                    color = TextSecondary
-                )
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        when {
-            state.isRecommendationsLoading -> {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        12.dp
-                    ),
-                    userScrollEnabled = false
-                ) {
-                    items(3) {
-                        ShimmerSongCard()
-                    }
-                }
-            }
-
-            state.recommendedSongs.isNotEmpty() -> {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        12.dp
+            OutlinedTextField(
+                value = deviceSearchQuery,
+                onValueChange = {
+                    deviceSearchQuery = it
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                placeholder = {
+                    Text("Search device music")
+                },
+                leadingIcon = {
+                    Icon(
+                        Icons.Filled.Search,
+                        contentDescription = "Search device music"
                     )
-                ) {
-                    items(
-                        items = state.recommendedSongs,
-                        key = { it.id }
-                    ) { song ->
-                        FeaturedPlaylistCard(
-                            title = song.title,
-                            description = stringResource(
-                                R.string.by_artist,
-                                song.artist
-                            ),
-                            imageUrl = song.albumArtUrl,
-                            isPlaying = currentlyPlayingSongId == song.id &&
-                                    isPlaying,
+                },
+                trailingIcon = {
+                    if (deviceSearchQuery.isNotEmpty()) {
+                        IconButton(
                             onClick = {
-                                onSongPlay(
-                                    song,
-                                    state.recommendedSongs
-                                )
+                                deviceSearchQuery = ""
                             }
-                        )
-                    }
-                }
-            }
-
-            state.recommendationMessage != null -> {
-                Text(
-                    text = stringResource(
-                        when (state.recommendationMessage) {
-                            "recommendations_need_activity" ->
-                                R.string.recommendations_need_activity
-
-                            "recommendations_load_failed" ->
-                                R.string.recommendations_load_failed
-
-                            else -> R.string.error_generic
+                        ) {
+                            Icon(
+                                Icons.Filled.Clear,
+                                contentDescription = "Clear search"
+                            )
                         }
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextSecondary
-                )
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        if (state.recentlyPlayedSongs.isNotEmpty()) {
-            Text(
-                stringResource(R.string.recently_played),
-                style = MaterialTheme.typography.titleLarge
+                    }
+                },
+                singleLine = true,
+                shape = MaterialTheme.shapes.large
             )
 
             Spacer(Modifier.height(12.dp))
+        }
 
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(
-                    12.dp
+        Spacer(Modifier.height(16.dp))
+
+        when (state.selectedFilter) {
+
+            HomeFilter.DEVICE -> {
+                DeviceMusicContent(
+                    modifier = Modifier.weight(1f),
+                    searchQuery = deviceSearchQuery,
+                    onSongClick = onSongPlay,
+                    currentlyPlayingSongId = currentlyPlayingSongId,
+                    isPlaying = isPlaying
                 )
-            ) {
-                items(
-                    items = state.recentlyPlayedSongs,
-                    key = { it.id }
-                ) { song ->
-                    FeaturedPlaylistCard(
-                        title = song.title,
-                        description = stringResource(
-                            R.string.by_artist,
-                            song.artist
-                        ),
-                        imageUrl = song.albumArtUrl,
-                        isPlaying = currentlyPlayingSongId == song.id &&
-                                isPlaying,
-                        onClick = {
-                            onSongPlay(
-                                song,
-                                state.recentlyPlayedSongs
+            }
+
+            HomeFilter.ALL -> {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 160.dp)
+                ) {
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            stringResource(R.string.picked_for_you),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                        TextButton(
+                            onClick = viewModel::refreshPersonalizedRecommendations,
+                            enabled = !state.isRecommendationsLoading
+                        ) {
+                            Text(
+                                stringResource(R.string.refresh),
+                                color = TextSecondary
                             )
                         }
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(24.dp))
-        }
-
-        Text(
-            stringResource(R.string.albums),
-            style = MaterialTheme.typography.titleLarge
-        )
-
-        Spacer(Modifier.height(12.dp))
-
-        when {
-            state.isLoading -> {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        12.dp
-                    ),
-                    userScrollEnabled = false
-                ) {
-                    items(3) {
-                        ShimmerAlbumCard()
                     }
-                }
-            }
 
-            state.albums.isEmpty() -> {
-                Text(
-                    stringResource(R.string.no_albums_yet),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextSecondary
-                )
-            }
+                    Spacer(Modifier.height(12.dp))
 
-            else -> {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(
-                        12.dp
-                    )
-                ) {
-                    items(
-                        items = state.albums,
-                        key = { it.id }
-                    ) { album ->
-                        AlbumCard(
-                            album = album,
-                            onClick = {
-                                onAlbumClick(album.id)
+                    when {
+                        state.isRecommendationsLoading -> {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    12.dp
+                                ),
+                                userScrollEnabled = false
+                            ) {
+                                items(3) {
+                                    ShimmerSongCard()
+                                }
                             }
+                        }
+
+                        state.recommendedSongs.isNotEmpty() -> {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    12.dp
+                                )
+                            ) {
+                                items(
+                                    items = state.recommendedSongs,
+                                    key = { it.id }
+                                ) { song ->
+                                    FeaturedPlaylistCard(
+                                        title = song.title,
+                                        description = stringResource(
+                                            R.string.by_artist,
+                                            song.artist
+                                        ),
+                                        imageUrl = song.albumArtUrl,
+                                        isPlaying =
+                                            currentlyPlayingSongId == song.id &&
+                                                    isPlaying,
+                                        onClick = {
+                                            onSongPlay(
+                                                song,
+                                                state.recommendedSongs
+                                            )
+                                        }
+                                    )
+                                }
+                            }
+                        }
+
+                        state.recommendationMessage != null -> {
+                            Text(
+                                text = stringResource(
+                                    when (state.recommendationMessage) {
+                                        "recommendations_need_activity" ->
+                                            R.string.recommendations_need_activity
+
+                                        "recommendations_load_failed" ->
+                                            R.string.recommendations_load_failed
+
+                                        else -> R.string.error_generic
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(24.dp))
+
+                    if (state.recentlyPlayedSongs.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.recently_played),
+                            style = MaterialTheme.typography.titleLarge
                         )
+
+                        Spacer(Modifier.height(12.dp))
+
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(
+                                12.dp
+                            )
+                        ) {
+                            items(
+                                items = state.recentlyPlayedSongs,
+                                key = { it.id }
+                            ) { song ->
+                                FeaturedPlaylistCard(
+                                    title = song.title,
+                                    description = stringResource(
+                                        R.string.by_artist,
+                                        song.artist
+                                    ),
+                                    imageUrl = song.albumArtUrl,
+                                    isPlaying =
+                                        currentlyPlayingSongId == song.id &&
+                                                isPlaying,
+                                    onClick = {
+                                        onSongPlay(
+                                            song,
+                                            state.recentlyPlayedSongs
+                                        )
+                                    }
+                                )
+                            }
+                        }
+
+                        Spacer(Modifier.height(24.dp))
+                    }
+
+                    Text(
+                        stringResource(R.string.albums),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
+                    when {
+                        state.isLoading -> {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    12.dp
+                                ),
+                                userScrollEnabled = false
+                            ) {
+                                items(3) {
+                                    ShimmerAlbumCard()
+                                }
+                            }
+                        }
+
+                        state.albums.isEmpty() -> {
+                            Text(
+                                stringResource(R.string.no_albums_yet),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary
+                            )
+                        }
+
+                        else -> {
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    12.dp
+                                )
+                            ) {
+                                items(
+                                    items = state.albums,
+                                    key = { it.id }
+                                ) { album ->
+                                    AlbumCard(
+                                        album = album,
+                                        onClick = {
+                                            onAlbumClick(
+                                                album.id
+                                            )
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(24.dp))
+
+                    state.errorMessage?.let { message ->
+                        AppMessageText(messageKey = message)
                     }
                 }
             }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        state.errorMessage?.let { message ->
-            AppMessageText(messageKey = message)
         }
     }
 }
@@ -323,6 +423,6 @@ private fun HomeFilter.localizedLabel(): String =
     stringResource(
         when (this) {
             HomeFilter.ALL -> R.string.filter_all
-            HomeFilter.NEW_RELEASE -> R.string.filter_new_release
+            HomeFilter.DEVICE -> R.string.device
         }
     )
